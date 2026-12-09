@@ -43,9 +43,9 @@ RecommendationServiceType:
     </div>
     <dl class=term>
       <dt class="term__item">DAILY_BUDGET_OVER</dt>
-      <dd class="term__desc"><span lang="ja">1日の予算上限に達したキャンペーンです。</span><span lang="en">Campaigns that reached the daily budget.</span></dd>
+      <dd class="term__desc"><span lang="ja">1日の予算上限に達したキャンペーンです。<br>提供終了しました。リクエストに指定するとエラーになります。</span><span lang="en">Campaigns that reached the daily budget.<br>This recommendation has been discontinued. Specifying it in a request returns an error.</span></dd>
       <dt class="term__item">IMPRESSION_SHARE_BUDGET_LOSS_OVER</dt>
-      <dd class="term__desc"><span lang="ja">インプレッションシェア損失率（予算）が大きいキャンペーンです。</span><span lang="en">Campaigns that have a large lost impression share (budget).</span></dd>
+      <dd class="term__desc"><span lang="ja">インプレッションシェア損失率（予算）が大きいキャンペーンです。<br>提供終了しました。リクエストに指定するとエラーになります。</span><span lang="en">Campaigns that have a large lost impression share (budget).<br>This recommendation has been discontinued. Specifying it in a request returns an error.</span></dd>
       <dt class="term__item">BID_STRATEGY_TO_TARGET_CPA</dt>
       <dd class="term__desc"><span lang="ja">自動入札（コンバージョン単価の目標値）に適しているキャンペーンです。</span><span lang="en">Campaigns that are suitable for using autobidding (target CPA).</span></dd>
       <dt class="term__item">MAXIMIZE_CONVERSIONS</dt>

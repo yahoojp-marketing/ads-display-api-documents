@@ -1,0 +1,13 @@
+ScenarioServiceReturnValue:
+  type: object
+  nullable: true
+  properties:
+    values:
+      type: array
+      nullable: true
+      items:
+        $ref: 'ScenarioServiceValue.yaml#/ScenarioServiceValue'
+  title: ScenarioServiceReturnValue
+  description: |
+    <div lang="ja">ScenarioServiceReturnValueオブジェクトは、シナリオの情報を含む操作結果として戻される値を表します。</div>
+    <div lang="en">ScenarioServiceReturnValue object is the value returned as the operation result including the scenario information.</div>

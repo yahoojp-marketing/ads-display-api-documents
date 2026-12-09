@@ -45,7 +45,7 @@ AdGroupTargetServiceTarget:
     targetId:
       type: string
       nullable: true
-      description: |
+      description: |-
         <div lang="ja">
         ターゲットIDです。<br>
         このフィールドは、ADDおよびREPLACE時は省略可能となり、SETおよびREMOVE時は必須となります。<br>
@@ -60,8 +60,8 @@ AdGroupTargetServiceTarget:
         <br>
         ‐AUDIENCE_LIST_TARGET: audienceListId<br>
         ‐PLACEMENT_TARGET: placementUrlListId<br>
-        ‐GEO_TARGET: IM地域コード(geo)<br>
-        *When AdGroupTargetServiceGeoTarget.areaSearchType is `GEO` (regional specification)<br>
+        ‐GEO_TARGET（geoTarget.areaSearchTypeが`GEO`の場合）: 地域コード(geo)<br>
+        ‐GEO_TARGET（geoTarget.areaSearchTypeが`RADIUS`の場合）: 「緯度_経度_半径(km)」形式の文字列です。ADDおよびREPLACE時に指定したgeoTargetのlatitudeInMicroDegrees、longitudeInMicroDegrees、radiusから自動設定されます。SETおよびREMOVE時は、GETで取得したtargetIdをそのまま指定してください。<br>
         ‐OS_VERSION_TARGET: osVersion<br>
         ‐POSITION_TARGET: PositionTypeのコード値<br>
         ‐PLACEMENT_CATEGORY_TARGET: placementCategoryListId<br>
@@ -74,7 +74,7 @@ AdGroupTargetServiceTarget:
         *If targetType is any of the following, this field is required in ADD operation.<br>
         ‐AUDIENCE_LIST_TARGET<br>
         ‐PLACEMENT_TARGET<br>
-        ‐GEO_TARGET<br>
+        ‐GEO_TARGET (when AdGroupTargetServiceGeoTarget.areaSearchType is `GEO`)<br>
         ‐PLACEMENT_CATEGORY_TARGET<br>
         -PLACEMENT_CATEGORY_DETAIL_TARGET<br>
         -CONTENTS_TARGET<br>
@@ -82,7 +82,8 @@ AdGroupTargetServiceTarget:
         <br>
         ‐AUDIENCE_LIST_TARGET: audienceListId<br>
         ‐PLACEMENT_TARGET: placementUrlListId<br>
-        ‐GEO_TARGET: IM area code(geo)<br>
+        ‐GEO_TARGET (when geoTarget.areaSearchType is `GEO`): area code(geo)<br>
+        ‐GEO_TARGET (when geoTarget.areaSearchType is `RADIUS`): A string in the format "latitude_longitude_radius(km)", automatically set from latitudeInMicroDegrees, longitudeInMicroDegrees, and radius in geoTarget specified in ADD and REPLACE operations. In SET and REMOVE operations, use the targetId returned by GET as is.<br>
         ‐OS_VERSION_TARGET: osVersion<br>
         ‐POSITION_TARGET: PositionType code.<br>
         ‐PLACEMENT_CATEGORY_TARGET: placementCategoryListId<br>

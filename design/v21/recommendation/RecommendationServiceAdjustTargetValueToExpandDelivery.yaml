@@ -1,0 +1,13 @@
+RecommendationServiceAdjustTargetValueToExpandDelivery:
+  type: object
+  nullable: true
+  properties:
+    adjustTargetValueToExpandDeliveryCampaignList:
+      type: array
+      nullable: true
+      items:
+        $ref: 'RecommendationServiceAdjustTargetValueToExpandDeliveryCampaign.yaml#/RecommendationServiceAdjustTargetValueToExpandDeliveryCampaign'
+  title: RecommendationServiceAdjustTargetValueToExpandDelivery
+  description: |
+    <div lang="ja">RecommendationServiceAdjustTargetValueToExpandDeliveryオブジェクトは、目標値・入札価格を見直して配信機会を増やすための最適化提案の情報を表します。</div>
+    <div lang="en">RecommendationServiceAdjustTargetValueToExpandDelivery object describes recommendations to review target values and bids to expand delivery.</div>

@@ -1,0 +1,25 @@
+ScenarioServiceOperation:
+  type: object
+  nullable: true
+  required:
+    - accountId
+    - operand
+  properties:
+    accountId:
+      type: integer
+      nullable: false
+      format: int64
+      description: |
+        <div lang="ja">アカウントID</div>
+        <div lang="en">Account ID</div>
+    operand:
+      type: array
+      nullable: false
+      items:
+        $ref: 'Scenario.yaml#/Scenario'
+      minItems: 1
+      maxItems: 300
+  title: ScenarioServiceOperation
+  description: |
+    <div lang="ja">ScenarioServiceOperationオブジェクトは、操作の対象となるシナリオの情報と処理の内容を表します。</div>
+    <div lang="en">ScenarioServiceOperation object displays the information on scenario to be operated and processing content.</div>

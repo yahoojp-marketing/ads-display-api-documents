@@ -21,10 +21,12 @@ CampaignServiceBudget:
       format: int64
       description: |
         <div lang="ja">共有予算IDです。<br>
-        ADDおよびSET時、個別予算を設定する場合、このフィールドは設定不可となり、共有予算を設定する場合、必須となります。また、amountと同時に設定することはできません。
+        ADDおよびSET時、個別予算を設定する場合、このフィールドは設定不可となり、共有予算を設定する場合、必須となります。また、amountと同時に設定することはできません。<br>
+        一つの共有予算に紐づけられるキャンペーン数の上限については、<a href="https://ads-help.yahoo-net.jp/s/article/H000044674?language=ja">こちら</a>をご参照ください。上限を超えた場合は、<code>LT001: Over limit.</code>が返されます。
         </div>
         <div lang="en">CampaignBudget ID.<br>
-        In ADD and SET operation, this field is not allowed when setting individual budgets, and is required when setting shared budgets. This field cannot be set at the same time as amount.
+        In ADD and SET operation, this field is not allowed when setting individual budgets, and is required when setting shared budgets. This field cannot be set at the same time as amount.<br>
+        For the maximum number of campaigns that can be associated with a single shared budget, please refer to <a href="https://ads-help.yahoo-net.jp/s/article/H000044674?language=en_US">this page</a>. If the limit is exceeded, <code>LT001: Over limit.</code> is returned.
         </div>
     campaignBudgetName:
       type: string

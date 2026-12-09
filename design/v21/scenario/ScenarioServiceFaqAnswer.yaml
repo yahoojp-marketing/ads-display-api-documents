@@ -1,0 +1,21 @@
+ScenarioServiceFaqAnswer:
+  type: object
+  nullable: true
+  properties:
+    scenarioFaqAnswerId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">回答メッセージIDです。ADD時は無視されます。SET時は既存の回答を更新する場合に取得したIDを指定し、新規の回答では省略します。</div>
+        <div lang="en">Answer ID. Ignored in ADD. In SET, specify the retrieved ID to update an existing answer, or omit it for a new answer.</div>
+    text:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">回答メッセージの本文です。1～500文字で指定します。改行およびURLを使用できます。ADDまたはSET時にfaqs[].answersを指定する場合、各要素のtextは必須です。REMOVE時は無視されます。</div>
+        <div lang="en">Message text (1 to 500 characters). Line breaks and URLs are allowed. When faqs[].answers is supplied in ADD or SET, text is required in each element; ignored in REMOVE.</div>
+  title: ScenarioServiceFaqAnswer
+  description: |
+    <div lang="ja">回答メッセージを表します。</div>
+    <div lang="en">Describes an answer message.</div>

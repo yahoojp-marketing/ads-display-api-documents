@@ -1,0 +1,94 @@
+RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaign:
+  type: object
+  nullable: true
+  properties:
+    recommendationId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        最適化提案IDです。<br>
+        optimizationScoreLiftがnullでない場合は、1つのキャンペーンに関する提案に共通の最適化提案IDが割り当てられます。
+        </div>
+        <div lang="en">
+        Recommendation ID.<br>
+        When optimizationScoreLift isn't null, the system will assign a common recommendation ID to the suggestion for the campaign.
+        </div>
+    campaignId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        キャンペーンIDです。<br>
+        </div>
+        <div lang="en">
+        Campaign ID.<br>
+        </div>
+    campaignName:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">
+        キャンペーン名です。<br>
+        </div>
+        <div lang="en">
+        Campaign name.<br>
+        </div>
+    currentBudget:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        現在のキャンペーン予算です。
+        </div>
+        <div lang="en">
+        Current campaign budget.
+        </div>
+    recommendedBudget:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        推奨する変更後の1日予算の総額です。増額分ではありません。<br>
+        例：現在の1日予算が3,000円で、この値が5,000の場合、5,000円への変更を推奨します。
+        </div>
+        <div lang="en">
+        Recommended total daily budget after the change, not the amount of the increase.<br>
+        For example, if the current daily budget is 3,000 JPY and this value is 5,000, the recommendation is to change the daily budget to 5,000 JPY.
+        </div>
+    impShare:
+      type: number
+      nullable: true
+      description: |
+        <div lang="ja">
+        インプレッションシェアです。<br>
+        小数点以下の桁数は固定ではありません。<br>
+        値が取得できない場合はnullを返します。
+        </div>
+        <div lang="en">
+        Impression share.<br>
+        The number of decimal places is not fixed.<br>
+        The value is null when unavailable.
+        </div>
+    budgetCons:
+      type: number
+      nullable: true
+      description: |
+        <div lang="ja">
+        予算消化率です。1を超える場合があります。<br>
+        小数点以下の桁数は固定ではありません。<br>
+        値が取得できない場合はnullを返します。
+        </div>
+        <div lang="en">
+        Budget consumption rate. The value may exceed 1.<br>
+        The number of decimal places is not fixed.<br>
+        The value is null when unavailable.
+        </div>
+  title: RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaign
+  description: |
+    <div lang="ja">RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaignオブジェクトは、1日の予算を引き上げて配信機会やコンバージョン数を増やすための最適化提案の情報を表します。</div>
+    <div lang="en">RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaign object describes recommendations to increase daily budget to expand delivery and conversions.</div>

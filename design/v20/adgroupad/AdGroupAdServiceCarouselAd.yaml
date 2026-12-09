@@ -11,11 +11,11 @@ AdGroupAdServiceCarouselAd:
       description: |
         <div lang="ja">
         ロゴの画像IDです。<br>
-        このフィールドは、ADD時は必須となり、SET時は省略可能となります。<br>
+        このフィールドは、省略可能となります。<br>
         </div>
         <div lang="en">
         Logo image ID.<br>
-        This field is required in ADD operation, and will be optional in SET operation.<br>
+        This field is optional.<br>
         </div>
     isRemoveLogoMediaId:
       $ref: 'AdGroupAdServiceIsRemoveFlg.yaml#/AdGroupAdServiceIsRemoveFlg'

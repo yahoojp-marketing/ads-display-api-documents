@@ -1,0 +1,29 @@
+AdGroupAdServiceResponsiveChatAd:
+  type: object
+  nullable: true
+  properties:
+    headline:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">広告のタイトルです。ADD時は必須、SET時は省略可能となり、REMOVE時は無視されます。</div>
+        <div lang="en">Ad title. Required in ADD, optional in SET, and ignored in REMOVE operations.</div>
+    description:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">広告の説明文です。ADD時は必須、SET時は省略可能となり、REMOVE時は無視されます。</div>
+        <div lang="en">Ad description. Required in ADD, optional in SET, and ignored in REMOVE operations.</div>
+    scenarioId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">広告に関連付けるシナリオIDです。ADD時は必須、SET時は省略可能となり、REMOVE時は無視されます。</div>
+        <div lang="en">ID of the scenario associated with the ad. Required in ADD, optional in SET, and ignored in REMOVE operations.</div>
+    buttonText:
+      $ref: 'AdGroupAdServiceButtonText.yaml#/AdGroupAdServiceButtonText'
+  title: AdGroupAdServiceResponsiveChatAd
+  description: |
+    <div lang="ja">レスポンシブ（チャット誘導）広告の情報です。adTypeがRESPONSIVE_CHAT_ADの場合、ADD時は必須、SET時は省略可能となります。REMOVE時は無視されます。mainMediaFormatにはIMAGEを指定します。buttonTextにはSTART_CHAT、CHAT_SUPPORT、CHAT_WITH_US、CHAT_FOR_DETAILSを指定できます。</div>
+    <div lang="en">Responsive chat ad information. Required in ADD and optional in SET when adType is RESPONSIVE_CHAT_AD; ignored in REMOVE. Specify IMAGE for mainMediaFormat. For buttonText, specify START_CHAT, CHAT_SUPPORT, CHAT_WITH_US, or CHAT_FOR_DETAILS.</div>

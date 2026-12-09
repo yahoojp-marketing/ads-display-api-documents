@@ -1,0 +1,13 @@
+RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversions:
+  type: object
+  nullable: true
+  properties:
+    increaseDailyBudgetToExpandDeliveryAndConversionsCampaignList:
+      type: array
+      nullable: true
+      items:
+        $ref: 'RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaign.yaml#/RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaign'
+  title: RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversions
+  description: |
+    <div lang="ja">RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsオブジェクトは、1日の予算を引き上げて配信機会やコンバージョン数を増やすための最適化提案の情報を表します。</div>
+    <div lang="en">RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversions object describes recommendations to increase daily budget to expand delivery and conversions.</div>

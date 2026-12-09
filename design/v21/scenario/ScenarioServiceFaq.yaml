@@ -1,0 +1,29 @@
+ScenarioServiceFaq:
+  type: object
+  nullable: true
+  properties:
+    scenarioFaqId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">FAQ IDです。ADD時は無視されます。SET時は既存のFAQを更新する場合に取得したIDを指定し、新規のFAQでは省略します。</div>
+        <div lang="en">FAQ ID. Ignored in ADD. In SET, specify the retrieved ID to update an existing FAQ, or omit it for a new FAQ.</div>
+    question:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">クイックリプライに表示する質問です。1～20文字で指定します。改行、制御文字およびURLは使用できません。ADDまたはSET時にfaqsを指定する場合、各要素のquestionは必須です。REMOVE時は無視されます。</div>
+        <div lang="en">Question displayed as a quick reply (1 to 20 characters). Line breaks, control characters, and URLs are not allowed. When faqs is supplied in ADD or SET, question is required in each element; ignored in REMOVE.</div>
+    answers:
+      type: array
+      nullable: true
+      items:
+        $ref: 'ScenarioServiceFaqAnswer.yaml#/ScenarioServiceFaqAnswer'
+      description: |
+        <div lang="ja">質問に対する回答です。1件指定します。ADDまたはSET時にfaqsを指定する場合、各要素のanswersは必須です。REMOVE時は無視されます。</div>
+        <div lang="en">Answers to the question. Specify one answer. When faqs is supplied in ADD or SET, answers is required in each element; ignored in REMOVE.</div>
+  title: ScenarioServiceFaq
+  description: |
+    <div lang="ja">質問と回答の組を表します。</div>
+    <div lang="en">Describes a question and its answers.</div>

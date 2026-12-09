@@ -232,5 +232,5 @@ GuaranteedAdGroupAd:
     </div>
     <div lang="en">
     The GuaranteedAdGroupAd object is a container for storing ad information of guaranteed campaign.<br>
-    Available fields of each ad are described on <a href="https://ads-help.yahoo-net.jp/s/article/H000044147?language=ja">予約型の広告の種類</a> (Japanese context only).
+    Available fields of each ad are described in <a href="https://ads-help.yahoo-net.jp/s/article/H000044147?language=ja">Guaranteed ad types</a> (Japanese only).
     </div>

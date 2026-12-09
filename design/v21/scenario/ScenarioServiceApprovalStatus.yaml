@@ -1,0 +1,31 @@
+ScenarioServiceApprovalStatus:
+  type: string
+  nullable: true
+  enum:
+    - APPROVED
+    - APPROVED_WITH_REVIEW
+    - REVIEW
+    - PRE_DISAPPROVED
+    - POST_DISAPPROVED
+    - PENDING_UNSPECIFIED_AD
+    - UNKNOWN
+  title: ScenarioServiceApprovalStatus
+  description: |
+    <div lang="ja">ScenarioServiceApprovalStatusは、シナリオの審査状況です。Scenario内ではレスポンスで返却され、ADD、SET、REMOVEのリクエストでは無視されます。Selector内では検索条件として指定できます。</div>
+    <div lang="en">ScenarioServiceApprovalStatus describes the approval status of a scenario. Within Scenario, it is returned in responses and ignored in ADD, SET, and REMOVE requests. Within Selector, it can be used as a filter.</div>
+    <dl class=term>
+      <dt class="term__item">APPROVED_WITH_REVIEW</dt>
+      <dd class="term__desc"><span lang="ja">承認済みです。編集したシナリオは審査中で、編集前の内容が配信されます。</span><span lang="en">Approved. The edited scenario is under review and the previous content continues to be delivered.</span></dd>
+      <dt class="term__item">POST_DISAPPROVED</dt>
+      <dd class="term__desc"><span lang="ja">事後審査否認のため掲載停止です。</span><span lang="en">The item was taken offline due to a post review.</span></dd>
+      <dt class="term__item">APPROVED</dt>
+      <dd class="term__desc"><span lang="ja">審査済みです。</span><span lang="en">The item was approved.</span></dd>
+      <dt class="term__item">REVIEW</dt>
+      <dd class="term__desc"><span lang="ja">審査中です。</span><span lang="en">Under editorial review.</span></dd>
+      <dt class="term__item">PENDING_UNSPECIFIED_AD</dt>
+      <dd class="term__desc"><span lang="ja">シナリオが広告に設定されていないため、審査保留の状態です。</span><span lang="en">The review is pending because you need to pair a scenario with the ad.</span></dd>
+      <dt class="term__item">PRE_DISAPPROVED</dt>
+      <dd class="term__desc"><span lang="ja">事前審査否認のため掲載不可です。</span><span lang="en">The item was rejected.</span></dd>
+      <dt class="term__item">UNKNOWN</dt>
+      <dd class="term__desc"><span lang="ja">未知の値です。</span><span lang="en">Unknown Value</span></dd>
+    </dl>

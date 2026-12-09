@@ -1,0 +1,24 @@
+ScenarioServiceValue:
+  type: object
+  nullable: true
+  properties:
+    errors:
+      type: array
+      nullable: true
+      items:
+        $ref: '../../Error.yaml#/Error'
+      description: |
+        <div lang="ja">エラー内容です。</div>
+        <div lang="en">Error content.</div>
+    scenario:
+      $ref: 'Scenario.yaml#/Scenario'
+    operationSucceeded:
+      type: boolean
+      nullable: true
+      description: |
+        <div lang="ja">処理結果です。trueの場合は、処理は成功しました。falseの場合は処理が失敗しています。</div>
+        <div lang="en">The process results. If true, the process succeeded. If false, the process failed.</div>
+  title: ScenarioServiceValue
+  description: |
+    <div lang="ja">ScenarioServiceValueオブジェクトは、操作結果を含むシナリオの情報を表します。</div>
+    <div lang="en">ScenarioServiceValue object describes scenario information including its operation results.</div>

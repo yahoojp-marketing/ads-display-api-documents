@@ -1,0 +1,29 @@
+RecommendationServiceEnhancedCpcEnabled:
+  type: string
+  nullable: true
+  enum:
+    - 'TRUE'
+    - 'FALSE'
+    - UNKNOWN
+  title: RecommendationServiceEnhancedCpcEnabled
+  description: |
+    <div lang="ja">
+    現在の入札戦略で拡張CPCが有効かどうかを表します。<br>
+    currentCampaignBiddingStrategyTypeがCPCの場合、TRUEは拡張CPC、FALSEは通常CPCを表します。<br>
+    CPC以外の戦略の場合、または現在の入札戦略を判別できない場合はnullを返します。<br>
+    このフィールドは、レスポンスの際に返却されます。
+    </div>
+    <div lang="en">
+    Indicates whether enhanced CPC is enabled for the current bidding strategy.<br>
+    When currentCampaignBiddingStrategyType is CPC, TRUE indicates enhanced CPC and FALSE indicates standard CPC.<br>
+    The value is null for other strategies or when the current bidding strategy cannot be determined.<br>
+    This field is returned in the response.
+    </div>
+    <dl class=term>
+      <dt class="term__item">TRUE</dt>
+      <dd class="term__desc"><span lang="ja">拡張CPCが有効です。</span><span lang="en">Enhanced CPC is enabled.</span></dd>
+      <dt class="term__item">FALSE</dt>
+      <dd class="term__desc"><span lang="ja">通常CPCが有効です。</span><span lang="en">Standard CPC is enabled.</span></dd>
+      <dt class="term__item">UNKNOWN</dt>
+      <dd class="term__desc"><span lang="ja">未知の値です。</span><span lang="en">Unknown value.</span></dd>
+    </dl>

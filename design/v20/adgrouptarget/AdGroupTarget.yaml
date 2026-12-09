@@ -34,9 +34,10 @@ AdGroupTarget:
       type: number
       nullable: true
       format: double
-      description: |
+      description: |-
         <div lang="ja">
         入札価格調整率です。<br>
+        例えば、1.0は調整なし、1.2は20%引き上げ、0.85は15%引き下げを表します。<br>
         このフィールドは、ADD、SETおよびREPLACE時は省略可能となり、REMOVE時は無視されます。<br>
         ※入札価格調整率が設定できないターゲティングの場合は返却されません。<br>
         ※広告グループのターゲティングにAUDIENCE_LIST_TARGET、PLACEMENT_TARGETのいずれかを指定し、かつその広告グループがYDNキャンペーンに紐づいている場合にbidMultiplierを指定しなかった時は、nullが代入されます。<br>
@@ -44,6 +45,7 @@ AdGroupTarget:
         </div>
         <div lang="en">
         Bid adjustment.<br>
+        For example, 1.0 means no adjustment, 1.2 means a 20% increase, and 0.85 means a 15% decrease.<br>
         This field is optional in ADD, SET and REPLACE operation, and will be ignored in REMOVE operation.<br>
         ∗If bid adjustment is unable to set targeting, not returned.<br>
         *If bidMultiplier is not specified when AUDIENCE_LIST_TARGET, or PLACEMENT_TARGET is specified for the targeting of the ad group and the ad group is linked to the YDN campaign, null will be assigned for this field.<br>

@@ -1,0 +1,19 @@
+TrackingTagServiceOwner:
+  type: string
+  nullable: true
+  enum:
+    - BUSINESS_MANAGER
+    - AD_ACCOUNT
+    - UNKNOWN
+  title: TrackingTagServiceOwner
+  description: |
+    <div lang="ja">TrackingTagServiceOwnerは、計測タグの所有者を表します。</div>
+    <div lang="en">TrackingTagServiceOwner describes the owner of the tracking tag.</div>
+    <dl class=term>
+      <dt class="term__item">BUSINESS_MANAGER</dt>
+      <dd class="term__desc"><span lang="ja">ビジネスマネージャー</span><span lang="en">Business Manager</span></dd>
+      <dt class="term__item">AD_ACCOUNT</dt>
+      <dd class="term__desc"><span lang="ja">広告アカウント</span><span lang="en">Ad account</span></dd>
+      <dt class="term__item">UNKNOWN</dt>
+      <dd class="term__desc"><span lang="ja">未知の値です。</span><span lang="en">Unknown value.</span></dd>
+    </dl>

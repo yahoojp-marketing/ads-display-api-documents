@@ -10,6 +10,9 @@ ReportDefinitionServiceFieldValue:
     fields:
       type: array
       nullable: true
+      description: |-
+        <div lang="ja">レポートで使用可能なフィールド情報の一覧です。</div>
+        <div lang="en">A list of field information available for reports.</div>
       items:
         $ref: 'ReportDefinitionServiceFieldAttribute.yaml#/ReportDefinitionServiceFieldAttribute'
     operationSucceeded:

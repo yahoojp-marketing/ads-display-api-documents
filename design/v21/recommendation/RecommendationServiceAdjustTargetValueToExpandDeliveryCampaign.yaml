@@ -1,0 +1,134 @@
+RecommendationServiceAdjustTargetValueToExpandDeliveryCampaign:
+  type: object
+  nullable: true
+  properties:
+    recommendationId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        最適化提案IDです。<br>
+        optimizationScoreLiftがnullでない場合は、1つのキャンペーンに関する提案に共通の最適化提案IDが割り当てられます。
+        </div>
+        <div lang="en">
+        Recommendation ID.<br>
+        When optimizationScoreLift isn't null, the system will assign a common recommendation ID to the suggestion for the campaign.
+        </div>
+    campaignId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        キャンペーンIDです。<br>
+        </div>
+        <div lang="en">
+        Campaign ID.<br>
+        </div>
+    campaignName:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">
+        キャンペーン名です。<br>
+        </div>
+        <div lang="en">
+        Campaign name.<br>
+        </div>
+    currentBudget:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">
+        現在のキャンペーン予算です。
+        </div>
+        <div lang="en">
+        Current campaign budget.
+        </div>
+    currentCampaignBiddingStrategyType:
+      $ref: '../campaign/CampaignServiceBiddingStrategyType.yaml#/CampaignServiceBiddingStrategyType'
+    currentEnhancedCpcEnabled:
+      $ref: 'RecommendationServiceEnhancedCpcEnabled.yaml#/RecommendationServiceEnhancedCpcEnabled'
+    currentVcpmBidValue:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">現在の最大VCPM入札単価です。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current maximum viewable CPM bid.<br>This field is returned in the response.</div>
+    currentCpcBidValue:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">現在の最大CPC入札単価です。<br>currentCampaignBiddingStrategyTypeがCPCで、currentEnhancedCpcEnabledがFALSEの場合に有効な単価です。過去の入札戦略の設定値が返る場合もあります。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current maximum CPC bid.<br>This bid is active when currentCampaignBiddingStrategyType is CPC and currentEnhancedCpcEnabled is FALSE. A value saved for a previous bidding strategy may also be returned.<br>This field is returned in the response.</div>
+    currentCpvBidValue:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">現在の最大CPV入札単価です。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current maximum CPV bid.<br>This field is returned in the response.</div>
+    currentCpfBidValue:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">現在のCPF入札単価です。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current CPF bid.<br>This field is returned in the response.</div>
+    currentTargetCpaBidValue:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">現在の目標CPAです。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current target CPA.<br>This field is returned in the response.</div>
+    currentEnhancedCpcBidValue:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">現在の拡張CPC入札単価です。<br>currentCampaignBiddingStrategyTypeがCPCで、currentEnhancedCpcEnabledがTRUEの場合に有効な単価です。過去の入札戦略の設定値が返る場合もあります。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current enhanced CPC bid.<br>This bid is active when currentCampaignBiddingStrategyType is CPC and currentEnhancedCpcEnabled is TRUE. A value saved for a previous bidding strategy may also be returned.<br>This field is returned in the response.</div>
+    currentTargetRoasBidValue:
+      type: number
+      nullable: true
+      format: double
+      description: |
+        <div lang="ja">現在の目標広告費用対効果（ROAS）です。<br>100%を1とする倍率で返します。例：150%は1.5、50%は0.5です。<br>このフィールドは、レスポンスの際に返却されます。</div>
+        <div lang="en">Current target return on ad spend (ROAS).<br>The value is a ratio where 1 represents 100%. For example, 1.5 represents 150% and 0.5 represents 50%.<br>This field is returned in the response.</div>
+    impShare:
+      type: number
+      nullable: true
+      description: |
+        <div lang="ja">
+        インプレッションシェアです。<br>
+        小数点以下の桁数は固定ではありません。<br>
+        値が取得できない場合はnullを返します。
+        </div>
+        <div lang="en">
+        Impression share.<br>
+        The number of decimal places is not fixed.<br>
+        The value is null when unavailable.
+        </div>
+    budgetCons:
+      type: number
+      nullable: true
+      description: |
+        <div lang="ja">
+        予算消化率です。1を超える場合があります。<br>
+        小数点以下の桁数は固定ではありません。<br>
+        値が取得できない場合はnullを返します。
+        </div>
+        <div lang="en">
+        Budget consumption rate. The value may exceed 1.<br>
+        The number of decimal places is not fixed.<br>
+        The value is null when unavailable.
+        </div>
+  title: RecommendationServiceAdjustTargetValueToExpandDeliveryCampaign
+  description: |
+    <div lang="ja">RecommendationServiceAdjustTargetValueToExpandDeliveryCampaignオブジェクトは、目標値・入札価格を見直して配信機会を増やすための最適化提案の情報を表します。</div>
+    <div lang="en">RecommendationServiceAdjustTargetValueToExpandDeliveryCampaign object describes recommendations to review target values and bids to expand delivery.</div>

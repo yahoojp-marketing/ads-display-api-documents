@@ -18,8 +18,8 @@ DictionaryServiceMediaAdFormat:
       type: boolean
       nullable: true
       description: |
-        <div lang="ja">アスペクト比対応かどうかを示します。</div>
-        <div lang="en">This field indicates whether the aspect ratio is supported.</div>
+        <div lang="ja">基準サイズと異なる画像をアスペクト比で該当フォーマットと判定するかを示します。</div>
+        <div lang="en">Indicates whether images differing from the standard size are evaluated for the format based on aspect ratio.</div>
     aspectHeight:
       type: integer
       nullable: true

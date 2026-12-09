@@ -59,11 +59,13 @@ MediaServiceImageMedia:
         画像フォーマットの種類です。<br>
         このフィールドは、レスポンスの際に返却されますが、リクエストの際には無視されます。<br>
         ※指定可能な値は、DictionaryServiceのgetMediaAdFormatで取得されるDictionaryServiceMediaAdFormatのadFormatフィールドをご確認ください。
+        <br>※YJ_955_500 は現在入稿できません
         </div>
         <div lang="en">
         The type of image format.<br>
         Although this field will be returned in the response, it will be ignored on input. <br>
         * Available values can be referred to adFormat field of DictionaryServiceMediaAdFormat object obtained by getMediaAdFormat operation of DictionaryService.
+        <br>* YJ_955_500 is currently not available for submission.
         </div>
     mediaFileType:
       $ref: 'MediaServiceFileType.yaml#/MediaServiceFileType'

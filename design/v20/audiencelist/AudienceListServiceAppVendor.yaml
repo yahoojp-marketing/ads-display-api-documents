@@ -15,7 +15,7 @@ AudienceListServiceAppVendor:
     このフィールドは、レスポンスの際に返却されますが、リクエストの際には無視されます。
     </div>
     <div lang="en">
-     AudienceListServiceAppVendorは serves app measurement partner.<br>
+     AudienceListServiceAppVendor represents an app measurement partner.<br>
      Although this field will be returned in the response, it will be ignored on input.
     </div>
     <dl class=term>

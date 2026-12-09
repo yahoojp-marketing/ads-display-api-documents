@@ -353,8 +353,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           A/Bテストの情報を取得します。
@@ -419,8 +419,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           A/Bテストを追加します。
@@ -485,8 +485,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           A/Bテストを変更します。
@@ -551,8 +551,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           A/Bテストを削除します。
@@ -617,8 +617,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントに関する情報を取得します。契約状況などのフィルタ条件を設定することが可能です。</div>
         <div lang="en">Returns the account information. Enable to set the filter condition, such as the account Type.</div>
@@ -679,8 +679,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">後請求のアカウントに関する情報を追加します。</div>
         <div lang="en">Adds the information related to the invoice account.</div>
@@ -741,8 +741,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントに関する情報を更新します。</div>
         <div lang="en">Updates the information related to the account.</div>
@@ -803,8 +803,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウント権限の情報を取得します。</div>
         <div lang="en">Acquires account authority information.</div>
@@ -860,8 +860,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントトラッキングに関する情報を取得します。</div>
         <div lang="en">Retrieves information related to account tracking.</div>
@@ -923,8 +923,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントトラッキングを更新します。</div>
         <div lang="en">Updates account tracking information.</div>
@@ -988,8 +988,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントの情報を取得します。<br>
         x-z-base-account-idに指定可能なアカウントIDはBaseAccountService/getで取得可能です。</div>
@@ -1052,8 +1052,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントの情報を操作します。</div>
         <div lang="en">Operates account information.</div>
@@ -1119,8 +1119,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告グループの情報を取得します。</div>
         <div lang="en">Retrieves ad group information.</div>
@@ -1189,8 +1189,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           広告グループを追加します。<br>
@@ -1264,8 +1264,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           広告グループを変更します。<br>
@@ -1339,8 +1339,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           広告グループを削除します。<br>
@@ -1413,8 +1413,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">操作履歴のダウンロード実行結果情報を取得します。</div>
         <div lang="en">Retrieves the download result information of operation history</div>
@@ -1475,8 +1475,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">操作履歴ファイルをダウンロードするためのジョブを登録します。</div>
         <div lang="en">Add a job to download operation history data file.</div>
@@ -1537,8 +1537,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">操作履歴をダウンロードします。</div>
         <div lang="en">Download the data of user operation history.</div>
@@ -1654,8 +1654,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ポートフォリオ入札設定に関する情報を取得します。</div>
         <div lang="en">Returns portfolio bidding information.</div>
@@ -1718,8 +1718,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ポートフォリオ入札設定を追加します。</div>
         <div lang="en">Creates the portfolio bidding.</div>
@@ -1783,8 +1783,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ポートフォリオ入札設定を更新します。</div>
         <div lang="en">Updates an portfolio bidding.</div>
@@ -1848,8 +1848,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ポートフォリオ入札設定を削除します。</div>
         <div lang="en">Remove the portfolio bidding setting.</div>
@@ -1913,8 +1913,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">キャンペーン情報を取得します。</div>
         <div lang="en">Gets information related to campaigns.</div>
@@ -1981,8 +1981,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           キャンペーン情報を追加します。<br>
@@ -2059,8 +2059,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           キャンペーン情報を更新します。<br>
@@ -2137,8 +2137,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           キャンペーン情報を削除します。<br>
@@ -2209,8 +2209,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">共有予算に関する情報を取得します。</div>
         <div lang="en">Gets information related to campaign budget.</div>
@@ -2273,8 +2273,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">共有予算を追加します。</div>
         <div lang="en">Add campaign budget information.</div>
@@ -2337,8 +2337,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">共有予算を更新します。</div>
         <div lang="en">Updates the information related to campaign budget.</div>
@@ -2401,8 +2401,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">共有予算を削除します。</div>
         <div lang="en">Removes the inforamtion related to campaign budget.</div>
@@ -2467,8 +2467,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">商品情報のエラーファイルダウンロード処理を実施します。</div>
         <div lang="en">Downloads error file.</div>
@@ -2538,8 +2538,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
         - in: query
           name: accountId
           schema:
@@ -2638,8 +2638,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アップロードした商品情報の処理状況を照会します。</div>
         <div lang="en">Returns status of uploaded item list.</div>
@@ -2703,8 +2703,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">プレイスメントURLリストを取得します。</div>
         <div lang="en">Gets information related to placement URL lists.</div>
@@ -2766,8 +2766,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">プレイスメントURLリストを追加します。</div>
         <div lang="en">Adds placement URL list information.</div>
@@ -2829,8 +2829,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">プレイスメントURLリストを更新します。</div>
         <div lang="en">Updates the information related to placement URL lists.</div>
@@ -2892,8 +2892,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">プレイスメントURLリストを削除します。</div>
         <div lang="en">Removes the inforamtion related to placement URL lists.</div>
@@ -2955,8 +2955,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">オーディエンスリストを取得します。</div>
         <div lang="en">Retrieve audience list information</div>
@@ -3026,8 +3026,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">オーディエンスリストを作成します。</div>
         <div lang="en">Create the audience list.</div>
@@ -3103,8 +3103,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">オーディエンスリストを更新します。</div>
         <div lang="en">Updates audience list.</div>
@@ -3175,8 +3175,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">オーディエンスリストを削除します。</div>
         <div lang="en">Deletes audience list.</div>
@@ -3279,8 +3279,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
         - in: query
           name: accountId
           schema:
@@ -3413,8 +3413,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ユーザリストのアップロード状況を取得します。</div>
         <div lang="en">This acquires the upload status of the user list.</div>
@@ -3484,8 +3484,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">サイトリターゲティングのタグに関する情報の取得を行います。</div>
         <div lang="en">RetargetingTagService retrieves the site retargeting tag information.</div>
@@ -3543,8 +3543,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アプリ連携に関する情報の取得を行います。</div>
         <div lang="en">AppLinkService retrieves the app link information.</div>
@@ -3604,8 +3604,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">サイトリターゲティングのタグに関する情報を作成します。</div>
         <div lang="en">Create an tag for site retargeting.</div>
@@ -4233,8 +4233,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンテンツキーワードリストを取得します。</div>
         <div lang="en">Retrieces the contents keyeord list.</div>
@@ -4296,8 +4296,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンテンツキーワードリストを追加します。</div>
         <div lang="en">Add the contents keyword list. </div>
@@ -4359,8 +4359,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">変更対象のコンテンツキーワードリストを設定します。</div>
         <div lang="en">Set the contents keyword list to be updated. </div>
@@ -4422,8 +4422,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンテンツキーワードリストを削除します。</div>
         <div lang="en">Removes the contents keyword list. </div>
@@ -4485,8 +4485,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">レポート定義に関する情報を取得します。</div>
         <div lang="en">Get information related to report definition.</div>
@@ -4611,8 +4611,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">レポート定義を追加します。</div>
         <div lang="en">Adds report definitions.</div>
@@ -4683,8 +4683,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">レポート定義を削除します。</div>
         <div lang="en">Removes the report definition.</div>
@@ -4751,8 +4751,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">レポート定義に関する情報をダウンロードします。</div>
         <div lang="en">Downloads the report definition.</div>
@@ -4820,8 +4820,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済の画像の一覧を条件を指定して取得します。</div>
         <div lang="en">Retrieves the list of submitted media from specified condition.</div>
@@ -4903,8 +4903,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">画像のアップロードを行います（最大1件）。</div>
         <div lang="en">Uploads the media (maximum of 1 media).</div>
@@ -4987,8 +4987,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済の画像のステータス（配信設定）の変更を行います。</div>
         <div lang="en">Change the status (delivery settings) of the submitted media.</div>
@@ -5071,8 +5071,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済みの画像を削除します。</div>
         <div lang="en">Delete the submitted media.</div>
@@ -5154,8 +5154,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済みのメディアファイルをダウンロードします。</div>
         <div lang="en">Download the submitted media file.</div>
@@ -5239,8 +5239,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済の動画の情報を取得します。</div>
         <div lang="en">Retrieves the added video information.</div>
@@ -5314,8 +5314,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済の動画の情報（動画名、配信状況）を変更します。</div>
         <div lang="en">Updates information (Video name and display status) of added videos.</div>
@@ -5389,8 +5389,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済みの動画を削除します。</div>
         <div lang="en">Removes the added videos.</div>
@@ -5464,8 +5464,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">入稿済の動画をダウンロードします。</div>
         <div lang="en">Downloads the added video.</div>
@@ -5545,8 +5545,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
         - in: query
           name: accountId
           schema:
@@ -5654,8 +5654,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">最適化提案の情報を取得します。</div>
         <div lang="en">Gets Recommendations information.</div>
@@ -5715,8 +5715,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告の情報を取得します。</div>
         <div lang="en">Retrieves ad information.</div>
@@ -5794,8 +5794,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           広告を追加します。<br>
@@ -5883,8 +5883,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           広告を変更します。<br>
@@ -5972,8 +5972,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">
           広告を削除します。<br>
@@ -6055,8 +6055,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">Feed情報を取得します。</div>
         <div lang="en">Returns Feed information.</div>
@@ -6120,8 +6120,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">Feed情報を新規登録します</div>
         <div lang="en">Add the Feed information.</div>
@@ -6185,8 +6185,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">Feed情報を更新します</div>
         <div lang="en">Update the Feed information.</div>
@@ -6250,8 +6250,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">Feed情報を削除します</div>
         <div lang="en">Remove the Feed information.</div>
@@ -6315,8 +6315,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">Feed情報の審査否認理由をダウンロードします。レスポンスされるファイルはzip形式です。</div>
         <div lang="en">Downloads disapproval reasons for feed information. The response file is in ZIP format.</div>
@@ -6381,8 +6381,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">FeedSet情報を取得します。</div>
         <div lang="en">Returns FeedSet information.</div>
@@ -6445,8 +6445,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">FeedSet情報を新規登録します</div>
         <div lang="en">Add the FeedSet information.</div>
@@ -6509,8 +6509,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">FeedSet情報を削除します</div>
         <div lang="en">Remove the FeedSet information.</div>
@@ -6573,8 +6573,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">キャンペーン、広告グループ、広告、画像、動画の単位で統計情報の取得を行います。</div>
         <div lang="en">Retrieves the stats information of each campaign, ad group, ad, image and video.</div>
@@ -6635,8 +6635,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告グループにおけるターゲティングの設定情報を取得します。</div>
         <div lang="en">Gets target settings related for ad group.</div>
@@ -6699,8 +6699,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告グループにおけるターゲティングの設定情報を追加します。</div>
         <div lang="en">Adds targeting information for an ad group.</div>
@@ -6766,8 +6766,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告グループにおけるターゲティングの設定情報を更新します。</div>
         <div lang="en">Updates targeting information for an ad group.</div>
@@ -6832,8 +6832,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告グループにおけるターゲティングの設定情報を削除します。</div>
         <div lang="en">Removes targeting information for an ad group.</div>
@@ -6897,8 +6897,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">広告グループにおけるターゲティングの設定情報を置換（削除して追加）します。</div>
         <div lang="en">Replaces (deletes and adds) targeting information for an ad group.</div>
@@ -6964,8 +6964,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">指定アカウントのコンバージョン設定を取得します。</div>
         <div lang="en">Get ConversionTracker settings of specified account.</div>
@@ -7025,8 +7025,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンバージョン設定を追加します。</div>
         <div lang="en">Add Conversion Tracker information.</div>
@@ -7087,8 +7087,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンバージョン設定を更新します。</div>
         <div lang="en">Update Conversion Tracker information.</div>
@@ -7149,8 +7149,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">登録したオフラインコンバージョンデータの情報を取得します。</div>
         <div lang="en">Get registered offline conversion data information.</div>
@@ -7224,8 +7224,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
         - in: query
           name: accountId
           schema:
@@ -7304,8 +7304,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">エラーファイルのダウンロードを実施します。</div>
         <div lang="en">Download error files.</div>
@@ -7367,8 +7367,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">予算取得の対象を定義します。</div>
         <div lang="en">Defines a budget acquisition target.</div>
@@ -7426,8 +7426,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">推定現金残高を取得します。</div>
         <div lang="en">Obtain the estimated cash balance.</div>
@@ -7485,8 +7485,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">FTP設定情報を取得します。</div>
         <div lang="en">Returns FTP setting information.</div>
@@ -7544,8 +7544,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">FTP設定情報を新規登録します。</div>
         <div lang="en">Add the FTP setting information.</div>
@@ -7603,8 +7603,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">FTP設定情報を更新します。</div>
         <div lang="en">Update the FTP setting information.</div>
@@ -7662,8 +7662,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       tags:
         - FeedFtpRequestService
       requestBody:
@@ -7708,8 +7708,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルに関する情報を取得します。</div>
         <div lang="en">Gets information related to labels.</div>
@@ -7767,8 +7767,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルを追加します。</div>
         <div lang="en">Add label information.</div>
@@ -7826,8 +7826,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルを更新します。</div>
         <div lang="en">Updates the information related to labels.</div>
@@ -7885,8 +7885,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルを削除します。</div>
         <div lang="en">Removes the inforamtion related to labels.</div>
@@ -7944,8 +7944,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルと広告の紐付けを登録します。</div>
         <div lang="en">Add informations of related ad and label.</div>
@@ -8003,8 +8003,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルと広告グループの紐付けを削除します。</div>
         <div lang="en">Remove informations of related ad and label.</div>
@@ -8062,8 +8062,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルと広告グループの紐付けを登録します。</div>
         <div lang="en">Add informations of related ad group and label.</div>
@@ -8121,8 +8121,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルと広告グループの紐付けを削除します。</div>
         <div lang="en">Remove informations of related ad group and label.</div>
@@ -8180,8 +8180,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルとキャンペーンの紐付けを登録します。</div>
         <div lang="en">Add informations of related campaign and label.</div>
@@ -8239,8 +8239,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ラベルとキャンペーンの紐付けを削除します。</div>
         <div lang="en">Remove informations of related campaign and label.</div>
@@ -8298,8 +8298,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">予約型のキャンペーンに関する情報を取得します。</div>
         <div lang="en">Returns the guaranteed campaign information.</div>
@@ -8360,8 +8360,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">予約型の広告グループに関する情報を取得します。</div>
         <div lang="en">Returns the guaranteed ad group information.</div>
@@ -8422,8 +8422,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">予約型の広告に関する情報を取得します。</div>
         <div lang="en">Returns the guaranteed ad information.</div>
@@ -8484,8 +8484,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">ブランドリフト情報を取得します。</div>
         <div lang="en">Returns BrandLift information.</div>
@@ -8546,8 +8546,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントの予算情報を取得します。</div>
         <div lang="en">Get budget information for the account.</div>
@@ -8608,8 +8608,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントの予算情報を操作します。</div>
         <div lang="en">Operates budget information.</div>
@@ -8672,8 +8672,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">アカウントリンクの情報を取得します。<br>
         既に承認済みのアカウントリンク情報のみが取得できます。</div>
@@ -8736,8 +8736,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">指定アカウントのコンバージョングループ情報を取得します。</div>
         <div lang="en">Get ConversionGroup information of specified account.</div>
@@ -8797,8 +8797,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンバージョングループ情報を追加します。</div>
         <div lang="en">Add ConversionGroup information.</div>
@@ -8858,8 +8858,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンバージョングループ情報を更新します。</div>
         <div lang="en">Update ConversionGroup information.</div>
@@ -8919,8 +8919,8 @@ paths:
             format: int64
           required: true
           description: |
-            <div lang="ja">アカウントIDを指定してください。</div>
-            <div lang="en">Specify Account ID.</div>
+            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+            <div lang="en">Specify an account ID that can be used as the base account.</div>
       description: |
         <div lang="ja">コンバージョングループ情報を削除します。</div>
         <div lang="en">Remove ConversionGroup information.</div>

@@ -1,0 +1,63 @@
+Scenario:
+  type: object
+  nullable: true
+  properties:
+    accountId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">アカウントIDです。このフィールドはレスポンスで返却され、リクエストでは無視されます。</div>
+        <div lang="en">Account ID. This field is returned in responses and ignored in requests.</div>
+    scenarioId:
+      type: integer
+      nullable: true
+      format: int64
+      description: |
+        <div lang="ja">シナリオIDです。SETおよびREMOVE時は必須となり、ADD時は無視されます。</div>
+        <div lang="en">Scenario ID. Required in SET and REMOVE, and ignored in ADD operations.</div>
+    scenarioName:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">シナリオ名です。1～128文字で指定します。ADD時は必須、SET時は省略可能となり、REMOVE時は無視されます。</div>
+        <div lang="en">Scenario name (1 to 128 characters). Required in ADD, optional in SET, and ignored in REMOVE operations.</div>
+    userStatus:
+      $ref: 'ScenarioServiceUserStatus.yaml#/ScenarioServiceUserStatus'
+    approvalStatus:
+      $ref: 'ScenarioServiceApprovalStatus.yaml#/ScenarioServiceApprovalStatus'
+    firstMessages:
+      type: array
+      nullable: true
+      items:
+        $ref: 'ScenarioServiceFirstMessage.yaml#/ScenarioServiceFirstMessage'
+      description: |
+        <div lang="ja">初回メッセージです。1件指定します。ADD時は必須、SET時は省略可能となり、REMOVE時は無視されます。SET時に省略すると変更されません。指定する場合は全件を置き換えます。</div>
+        <div lang="en">Initial messages. Specify one message. Required in ADD, optional in SET, and ignored in REMOVE operations. Omission in SET preserves the messages; specifying this field replaces all messages.</div>
+    faqs:
+      type: array
+      nullable: true
+      items:
+        $ref: 'ScenarioServiceFaq.yaml#/ScenarioServiceFaq'
+      description: |
+        <div lang="ja">質問と回答の組です。最大5件指定できます。ADDおよびSET時は省略可能となり、REMOVE時は無視されます。配列の順序が表示順になります。SET時に省略すると変更されません。指定する場合は全件を置き換え、空配列を指定するとすべて削除します。</div>
+        <div lang="en">Question and answer pairs (up to five). Optional in ADD and SET, and ignored in REMOVE operations. Array order determines display order. Omission in SET preserves the FAQs; specifying this field replaces all FAQs, and an empty array removes all FAQs.</div>
+    disapprovalReasonCodes:
+      type: array
+      nullable: true
+      items:
+        type: string
+        nullable: true
+      description: |
+        <div lang="ja">審査否認理由コードです。このフィールドはレスポンスで返却され、リクエストでは無視されます。</div>
+        <div lang="en">Disapproval reason codes. This field is returned in responses and ignored in requests.</div>
+    disapprovalReasonDescription:
+      type: string
+      nullable: true
+      description: |
+        <div lang="ja">審査否認理由の詳細です。このフィールドはレスポンスで返却され、リクエストでは無視されます。</div>
+        <div lang="en">Details of the disapproval reason. This field is returned in responses and ignored in requests.</div>
+  title: Scenario
+  description: |
+    <div lang="ja">チャット誘導広告で使用するシナリオです。</div>
+    <div lang="en">A scenario used by chat ads.</div>

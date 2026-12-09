@@ -23,9 +23,9 @@ CampaignServiceSkanTcpaTargetType:
     </div>
     <dl class=term>
       <dt class="term__item">SKAN_INSTALLS</dt>
-      <dd class="term__desc">インストール数（SKAN）<span lang="ja"></span><span lang="en">Installs (SKAN)</span></dd>
+      <dd class="term__desc"><span lang="ja">インストール数（SKAN）</span><span lang="en">Installs (SKAN)</span></dd>
       <dt class="term__item">SKAN_INSTALLS_VIA_CLICK</dt>
-      <dd class="term__desc">インストール数（SKANクリック経由）<span lang="ja"></span><span lang="en">Installs (SKAN via click)</span></dd>
+      <dd class="term__desc"><span lang="ja">インストール数（SKANクリック経由）</span><span lang="en">Installs (SKAN via click)</span></dd>
       <dt class="term__item">UNKNOWN</dt>
       <dd class="term__desc"><span lang="ja">未知の値です。</span><span lang="en">Unknown Value</span></dd>
     </dl>

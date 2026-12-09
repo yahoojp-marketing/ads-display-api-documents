@@ -1,0 +1,913 @@
+
+
+------
+diff -ru v20/accountauthority/AccountAuthority.yaml v21/accountauthority/AccountAuthority.yaml
+--- v20/accountauthority/AccountAuthority.yaml	2026-12-09 13:32:31.483793437 +0900
++++ v21/accountauthority/AccountAuthority.yaml	2026-12-09 13:32:31.519793322 +0900
+@@ -79,6 +79,11 @@
+           <td>キャンペーン目的</td>
+         </tr>
+         <tr>
++          <td>CHAT_TRAFFIC</td>
++          <td>チャット誘導。※現在利用できません。</td>
++          <td>キャンペーン目的</td>
++        </tr>
++        <tr>
+           <td>SHOPPING_ADS</td>
+           <td>eコマース</td>
+           <td>キャンペーン掲載タイプ</td>
+@@ -156,6 +161,11 @@
+           <td>Campaign goal</td>
+         </tr>
+         <tr>
++          <td>CHAT_TRAFFIC</td>
++          <td>Chat traffic. * Not Available.</td>
++          <td>Campaign goal</td>
++        </tr>
++        <tr>
+           <td>BRAND_AWARENESS_GUARANTEED</td>
+           <td>GUARANTEED : Brand awareness</td>
+           <td>Campaign goal</td>
+
+
+------
+diff -ru v20/adgroup/AdGroup.yaml v21/adgroup/AdGroup.yaml
+--- v20/adgroup/AdGroup.yaml	2026-12-09 13:32:31.483793437 +0900
++++ v21/adgroup/AdGroup.yaml	2026-12-09 13:32:31.519793322 +0900
+@@ -120,13 +120,30 @@
+       description: |
+         <div lang="ja">
+         除外するLINE公式アカウントの友だちリストのIDです。<br>
+-        ADD時、このフィールドは省略可能となります。<br>
+-        ※campaignGoalがCPFの場合、指定必須となります。
++        ADD時、このフィールドは省略可能となり、SETおよびREMOVE時は無視されます。<br>
++        ※campaignGoalがGAIN_FRIENDSの場合、ADD時は必須です。<br>
+         </div>
+         <div lang="en">
+         The ID of the audience list of Friends of LINE Official Account to exclude.<br>
+-        This field is optional in ADD operation.<br>
+-        *If campaignGoal is CPF, this field is required.
++        This field is optional in ADD operations, and is ignored in SET and REMOVE operations.<br>
++        *Required in ADD operations when campaignGoal is GAIN_FRIENDS.<br>
++        </div>
++    excludeLineOaBlockAudienceListId:
++      type: integer
++      nullable: true
++      format: int64
++      description: |
++        <div lang="ja">
++        除外するLINE公式アカウントをブロック中の友だちリストのIDです。<br>
++        ADD時、このフィールドは省略可能となり、SETおよびREMOVE時は無視されます。<br>
++        ※campaignGoalがCHAT_TRAFFICの場合、ADD時は必須です。<br>
++        ※現在利用できません。
++        </div>
++        <div lang="en">
++        The ID of the audience list of friends who have blocked the LINE Official Account to exclude.<br>
++        This field is optional in ADD operations, and is ignored in SET and REMOVE operations.<br>
++        *Required in ADD operations when campaignGoal is CHAT_TRAFFIC.<br>
++        * Not Available.
+         </div>
+     isRemoveTrackingUrl:
+       $ref: 'AdGroupServiceIsRemoveFlg.yaml#/AdGroupServiceIsRemoveFlg'
+
+
+------
+diff -ru v20/adgroupad/AdGroupAdServiceAdType.yaml v21/adgroupad/AdGroupAdServiceAdType.yaml
+--- v20/adgroupad/AdGroupAdServiceAdType.yaml	2026-12-09 13:32:31.487793424 +0900
++++ v21/adgroupad/AdGroupAdServiceAdType.yaml	2026-12-09 13:32:31.523793310 +0900
+@@ -12,6 +12,7 @@
+     - INSTREAM_AD
+     - RESPONSIVE_THANKYOU_PAGE_AD
+     - RESPONSIVE_THANKYOU_PAGE_LIST_AD
++    - RESPONSIVE_CHAT_AD
+     - UNKNOWN
+   title: AdGroupAdServiceAdType
+   description: |
+@@ -50,6 +51,8 @@
+       <dd class="term__desc"><span lang="ja">レスポンシブ（サンキューページ：標準形式）広告です。</span><span lang="en">Responsive (Thankyou Page: Standard) ad.</span></dd>
+       <dt class="term__item">RESPONSIVE_THANKYOU_PAGE_LIST_AD</dt>
+       <dd class="term__desc"><span lang="ja">レスポンシブ（サンキューページ：リスト形式）広告です。</span><span lang="en">Responsive (Thankyou Page: List) ad.</span></dd>
++      <dt class="term__item">RESPONSIVE_CHAT_AD</dt>
++      <dd class="term__desc"><span lang="ja">レスポンシブ（チャット誘導）広告です。※現在利用できません。</span><span lang="en">Responsive chat ad. * Not Available.</span></dd>
+       <dt class="term__item">UNKNOWN</dt>
+       <dd class="term__desc"><span lang="ja">未知の値です。</span><span lang="en">Unknown Value</span></dd>
+     </dl>
+
+
+------
+diff -ru v20/adgroupad/AdGroupAdServiceAd.yaml v21/adgroupad/AdGroupAdServiceAd.yaml
+--- v20/adgroupad/AdGroupAdServiceAd.yaml	2026-12-09 13:32:31.487793424 +0900
++++ v21/adgroupad/AdGroupAdServiceAd.yaml	2026-12-09 13:32:31.523793310 +0900
+@@ -16,6 +16,8 @@
+       $ref: 'AdGroupAdServiceResponsiveAd.yaml#/AdGroupAdServiceResponsiveAd'
+     textAd:
+       $ref: 'AdGroupAdServiceTextAd.yaml#/AdGroupAdServiceTextAd'
++    responsiveChatAd:
++      $ref: 'AdGroupAdServiceResponsiveChatAd.yaml#/AdGroupAdServiceResponsiveChatAd'
+     responsiveGainFriendsAd:
+       $ref: 'AdGroupAdServiceResponsiveGainFriendsAd.yaml#/AdGroupAdServiceResponsiveGainFriendsAd'
+     carouselGainFriendsAd:
+
+
+------
+diff -ru v20/adgroupad/AdGroupAdServiceButtonText.yaml v21/adgroupad/AdGroupAdServiceButtonText.yaml
+--- v20/adgroupad/AdGroupAdServiceButtonText.yaml	2026-12-09 13:32:31.487793424 +0900
++++ v21/adgroupad/AdGroupAdServiceButtonText.yaml	2026-12-09 13:32:31.523793310 +0900
+@@ -23,17 +23,21 @@
+     - PLAY_GAME
+     - USE_APP
+     - LISTEN_TO_MUSIC
++    - START_CHAT
++    - CHAT_SUPPORT
++    - CHAT_WITH_US
++    - CHAT_FOR_DETAILS
+     - UNKNOWN
+   title: AdGroupAdServiceButtonText
+   description: |
+     <div lang="ja">
+     AdGroupAdServiceButtonTextはボタンテキストを表します。<br>
+-    このフィールドは、dynamicDisplayAd、responsiveAd配下では省略可能となります。その際、dynamicDisplayAd配下では、ADD時のデフォルト設定値はFOR_MORE_INFOとなります。<br>
++    このフィールドは、dynamicDisplayAd、responsiveAd、responsiveChatAd配下では省略可能となります。その際、ADD時のデフォルト設定値は、dynamicDisplayAd配下ではFOR_MORE_INFO、responsiveChatAd配下ではSTART_CHATとなります。<br>
+     また、responsiveGainFriendsAd、carouselGainFriendsAd配下では、レスポンスの際に返却されますが、リクエストの際には無視されます。
+     </div>
+     <div lang="en">
+     AdGroupAdServiceButtonText displays the button text.<br>
+-    This field will be optional under dynamicDisplayAd and responsiveAd. In these cases, under dynamicAd, the default value in ADD operation will be FOR_MORE_INFO.<br>
++    This field will be optional under dynamicDisplayAd, responsiveAd, and responsiveChatAd. In ADD operation, the default value will be FOR_MORE_INFO under dynamicDisplayAd and START_CHAT under responsiveChatAd.<br>
+     Under responsiveGainFriendsAd and carouselGainFriendsAd, although this field will be returned in the response,it will be ignored on input.
+     </div>
+     <dl class=term>
+@@ -79,6 +83,14 @@
+       <dd class="term__desc"><span lang="ja">「アプリを利用」ボタンです。</span><span lang="en">&#34;Use app.&#34; button.</span></dd>
+       <dt class="term__item">LISTEN_TO_MUSIC</dt>
+       <dd class="term__desc"><span lang="ja">「音楽を聴く」ボタンです。</span><span lang="en">&#34;Listen to music.&#34; button.</span></dd>
++      <dt class="term__item">START_CHAT</dt>
++      <dd class="term__desc"><span lang="ja">「チャットを開始する」ボタンです。responsiveChatAdの場合のみ指定できます。※現在利用できません。</span><span lang="en">&#34;Start chat.&#34; button. This field can only be specified for responsiveChatAd. * Not Available.</span></dd>
++      <dt class="term__item">CHAT_SUPPORT</dt>
++      <dd class="term__desc"><span lang="ja">「チャットでお問い合わせ」ボタンです。responsiveChatAdの場合のみ指定できます。※現在利用できません。</span><span lang="en">&#34;Chat support.&#34; button. This field can only be specified for responsiveChatAd. * Not Available.</span></dd>
++      <dt class="term__item">CHAT_WITH_US</dt>
++      <dd class="term__desc"><span lang="ja">「チャットで相談する」ボタンです。responsiveChatAdの場合のみ指定できます。※現在利用できません。</span><span lang="en">&#34;Chat with us.&#34; button. This field can only be specified for responsiveChatAd. * Not Available.</span></dd>
++      <dt class="term__item">CHAT_FOR_DETAILS</dt>
++      <dd class="term__desc"><span lang="ja">「チャットで詳しく聞く」ボタンです。responsiveChatAdの場合のみ指定できます。※現在利用できません。</span><span lang="en">&#34;Chat for details.&#34; button. This field can only be specified for responsiveChatAd. * Not Available.</span></dd>
+       <dt class="term__item">UNKNOWN</dt>
+       <dd class="term__desc"><span lang="ja">未知の値です。</span><span lang="en">Unknown Value</span></dd>
+     </dl>
+Only in v21/adgroupad: AdGroupAdServiceResponsiveChatAd.yaml
+
+
+------
+diff -ru v20/campaign/CampaignServiceCampaignGoalSubtype.yaml v21/campaign/CampaignServiceCampaignGoalSubtype.yaml
+--- v20/campaign/CampaignServiceCampaignGoalSubtype.yaml	2026-12-09 13:32:31.495793399 +0900
++++ v21/campaign/CampaignServiceCampaignGoalSubtype.yaml	2026-12-09 13:32:31.531793284 +0900
+@@ -46,7 +46,7 @@
+         <td>conversionTrackerTypeが"APP_CONVERSION"かつcategoryが"DOWNLOAD"のconversionTrackerId</td>
+       </tr>
+     </table>
+-    ※LINEヤフー広告 APIによるconversionTracker(コンバージョン測定)の設定は<a href="https://ads-developers.yahoo.co.jp/reference/ads-display-api/v20/ConversionTrackerService/">ConversionTrackerService</a>をご利用ください。<br>
++    ※LINEヤフー広告 APIによるconversionTracker(コンバージョン測定)の設定は<a href="https://ads-developers.yahoo.co.jp/reference/ads-display-api/v21/ConversionTrackerService/">ConversionTrackerService</a>をご利用ください。<br>
+     ※広告管理ツールによるconversionTracker(コンバージョン測定)の設定については<a href="https://ads-help.yahoo-net.jp/s/article/H000044544?language=ja">こちら</a>をご確認ください。
+     </div>
+     </div>
+@@ -89,7 +89,7 @@
+         <td>Set conversionTrackerId whose conversionTrackerType is "APP_CONVERSION" and category is "DOWNLOAD"</td>
+       </tr>
+     </table>
+-    ※To configure conversionTracker (conversion measurement) via the Yahoo! Ads API, please use <a href="https://ads-developers.yahoo.co.jp/reference/ads-display-api/v20/ConversionTrackerService/en/">ConversionTrackerService</a>.<br>
++    ※To configure conversionTracker (conversion measurement) via the Yahoo! Ads API, please use <a href="https://ads-developers.yahoo.co.jp/reference/ads-display-api/v21/ConversionTrackerService/en/">ConversionTrackerService</a>.<br>
+     ※For configuring conversionTracker (conversion measurement) using the ad management tool, please refer to <a href="https://ads-help.yahoo-net.jp/s/article/H000044544?language=en_US">this page</a>
+     </div>
+     </div>
+Only in v20: feedftp
+Only in v20: feedftprequest
+Only in v21/recommendation: RecommendationServiceAdjustTargetValueToExpandDeliveryCampaign.yaml
+Only in v21/recommendation: RecommendationServiceAdjustTargetValueToExpandDelivery.yaml
+Only in v20/recommendation: RecommendationServiceDailyBudgetOverCampaign.yaml
+Only in v20/recommendation: RecommendationServiceDailyBudgetOver.yaml
+Only in v21/recommendation: RecommendationServiceEnhancedCpcEnabled.yaml
+Only in v20/recommendation: RecommendationServiceImpsShareBudgetLossOverCampaign.yaml
+Only in v20/recommendation: RecommendationServiceImpsShareBudgetLossOver.yaml
+Only in v21/recommendation: RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversionsCampaign.yaml
+Only in v21/recommendation: RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversions.yaml
+
+
+------
+diff -ru v20/recommendation/RecommendationServiceType.yaml v21/recommendation/RecommendationServiceType.yaml
+--- v20/recommendation/RecommendationServiceType.yaml	2026-12-09 13:32:31.511793348 +0900
++++ v21/recommendation/RecommendationServiceType.yaml	2026-12-09 13:32:31.547793234 +0900
+@@ -2,8 +2,8 @@
+   type: string
+   nullable: true
+   enum:
+-    - DAILY_BUDGET_OVER
+-    - IMPRESSION_SHARE_BUDGET_LOSS_OVER
++    - ADJUST_TARGET_VALUE_TO_EXPAND_DELIVERY
++    - INCREASE_DAILY_BUDGET_TO_EXPAND_DELIVERY_AND_CONVERSIONS
+     - BID_STRATEGY_TO_TARGET_CPA
+     - MAXIMIZE_CONVERSIONS
+     - MAXIMIZE_CLICKS
+@@ -42,10 +42,10 @@
+     This field is required in requests.
+     </div>
+     <dl class=term>
+-      <dt class="term__item">DAILY_BUDGET_OVER</dt>
+-      <dd class="term__desc"><span lang="ja">1日の予算上限に達したキャンペーンです。<br>提供終了しました。リクエストに指定するとエラーになります。</span><span lang="en">Campaigns that reached the daily budget.<br>This recommendation has been discontinued. Specifying it in a request returns an error.</span></dd>
+-      <dt class="term__item">IMPRESSION_SHARE_BUDGET_LOSS_OVER</dt>
+-      <dd class="term__desc"><span lang="ja">インプレッションシェア損失率（予算）が大きいキャンペーンです。<br>提供終了しました。リクエストに指定するとエラーになります。</span><span lang="en">Campaigns that have a large lost impression share (budget).<br>This recommendation has been discontinued. Specifying it in a request returns an error.</span></dd>
++      <dt class="term__item">ADJUST_TARGET_VALUE_TO_EXPAND_DELIVERY</dt>
++      <dd class="term__desc"><span lang="ja">目標値・入札価格を見直し、広告の配信機会を増やしましょう。</span><span lang="en">Review target values and bids to get more ad delivery opportunities.</span></dd>
++      <dt class="term__item">INCREASE_DAILY_BUDGET_TO_EXPAND_DELIVERY_AND_CONVERSIONS</dt>
++      <dd class="term__desc"><span lang="ja">1日の予算を引き上げ、広告の配信機会やコンバージョン数を増やしましょう。</span><span lang="en">Increase daily budget to get more ad delivery opportunities and conversions.</span></dd>
+       <dt class="term__item">BID_STRATEGY_TO_TARGET_CPA</dt>
+       <dd class="term__desc"><span lang="ja">自動入札（コンバージョン単価の目標値）に適しているキャンペーンです。</span><span lang="en">Campaigns that are suitable for using autobidding (target CPA).</span></dd>
+       <dt class="term__item">MAXIMIZE_CONVERSIONS</dt>
+
+
+------
+diff -ru v20/recommendation/Recommendation.yaml v21/recommendation/Recommendation.yaml
+--- v20/recommendation/Recommendation.yaml	2026-12-09 13:32:31.511793348 +0900
++++ v21/recommendation/Recommendation.yaml	2026-12-09 13:32:31.547793234 +0900
+@@ -17,10 +17,10 @@
+         </div>
+     campaignBiddingStrategyToTargetCpa:
+       $ref: 'RecommendationServiceCampaignBiddingStrategyToTargetCpa.yaml#/RecommendationServiceCampaignBiddingStrategyToTargetCpa'
+-    dailyBudgetOver:
+-      $ref: 'RecommendationServiceDailyBudgetOver.yaml#/RecommendationServiceDailyBudgetOver'
+-    impsShareBudgetLossOver:
+-      $ref: 'RecommendationServiceImpsShareBudgetLossOver.yaml#/RecommendationServiceImpsShareBudgetLossOver'
++    adjustTargetValueToExpandDelivery:
++      $ref: 'RecommendationServiceAdjustTargetValueToExpandDelivery.yaml#/RecommendationServiceAdjustTargetValueToExpandDelivery'
++    increaseDailyBudgetToExpandDeliveryAndConversions:
++      $ref: 'RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversions.yaml#/RecommendationServiceIncreaseDailyBudgetToExpandDeliveryAndConversions'
+     maximizeConversions:
+       $ref: 'RecommendationServiceMaximizeConversions.yaml#/RecommendationServiceMaximizeConversions'
+     maximizeClicks:
+Only in v20/reportdefinition: ReportDefinitionServiceAttributionModel.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceConversionPathFilterOperator.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceConversionPathFilterType.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceConversionPathFilter.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceConversionPathReportCondition.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceCrossCampaignBuyingType.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceCrossCampaignBuying.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceCrossCampaignGoal.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceCrossCampaignId.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceCrossCampaignReachesReportCondition.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceCrossCampaignType.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceIncludeVideoInteractionFlg.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceIncludeViewInteractionFlg.yaml
+Only in v20/reportdefinition: ReportDefinitionServiceModelComparisonReportCondition.yaml
+
+
+------
+diff -ru v20/reportdefinition/ReportDefinitionServiceReportTypeCondition.yaml v21/reportdefinition/ReportDefinitionServiceReportTypeCondition.yaml
+--- v20/reportdefinition/ReportDefinitionServiceReportTypeCondition.yaml	2026-12-09 13:32:31.515793335 +0900
++++ v21/reportdefinition/ReportDefinitionServiceReportTypeCondition.yaml	2026-12-09 13:32:31.547793234 +0900
+@@ -2,14 +2,8 @@
+   type: object
+   nullable: true
+   properties:
+-    conversionPathReportCondition:
+-      $ref: 'ReportDefinitionServiceConversionPathReportCondition.yaml#/ReportDefinitionServiceConversionPathReportCondition'
+-    crossCampaignReachesReportCondition:
+-      $ref: 'ReportDefinitionServiceCrossCampaignReachesReportCondition.yaml#/ReportDefinitionServiceCrossCampaignReachesReportCondition'
+     reachReportCondition:
+       $ref: 'ReportDefinitionServiceReachReportCondition.yaml#/ReportDefinitionServiceReachReportCondition'
+-    modelComparisonReportCondition:
+-      $ref: 'ReportDefinitionServiceModelComparisonReportCondition.yaml#/ReportDefinitionServiceModelComparisonReportCondition'
+     reportType:
+       $ref: 'ReportDefinitionServiceReportType.yaml#/ReportDefinitionServiceReportType'
+   title: ReportDefinitionServiceReportTypeCondition
+
+
+------
+diff -ru v20/reportdefinition/ReportDefinitionServiceReportType.yaml v21/reportdefinition/ReportDefinitionServiceReportType.yaml
+--- v20/reportdefinition/ReportDefinitionServiceReportType.yaml	2026-12-09 13:32:31.515793335 +0900
++++ v21/reportdefinition/ReportDefinitionServiceReportType.yaml	2026-12-09 13:32:31.547793234 +0900
+@@ -3,14 +3,11 @@
+   nullable: true
+   enum:
+     - AD
+-    - CONVERSION_PATH
+-    - CROSS_CAMPAIGN_REACHES
+     - AUDIENCE_LIST_TARGET
+     - PLACEMENT_TARGET
+     - LABEL
+     - REACH
+     - URL
+-    - MODEL_COMPARISON
+     - CONTENT_KEYWORD_LIST
+     - APP
+     - CAMPAIGN_BUDGET
+@@ -21,27 +18,17 @@
+     <div lang="ja">
+       ReportDefinitionServiceReportTypeは、レポートタイプを表します。<br>
+       ADD時、ReportDefinitionServiceReportTypeの指定は不要です。ただし、以下のレポートを取得する場合は、対応するReportDefinitionServiceReportTypeをReportDefinitionServiceReportTypeConditionで指定する必要があります。<br>
+-      - コンバージョン経路レポートの場合: <code>CONVERSION_PATH</code><br>
+-      - 横断リーチレポートの場合: <code>CROSS_CAMPAIGN_REACHES</code><br>
+       - リーチレポートの場合: <code>REACH</code><br>
+-      - アトリビューションモデル比較レポートの場合: <code>MODEL_COMPARISON</code><br>
+     </div>
+     <div lang="en">
+       ReportDefinitionServiceReportType serves category type of report.<br>
+       No need to specify ReportDefinitionServiceReportType in ADD operation. However, if you want to get the following report, you need to specify the corresponding ReportDefinitionServiceReportType in ReportDefinitionServiceReportTypeCondition.<br>
+-      - Conversion Path Report: <code>CONVERSION_PATH</code><br>
+-      - Cross-campaign Reach Report: <code>CROSS_CAMPAIGN_REACHES</code><br>
+       - Reach Report: <code>REACH</code><br>
+-      - Attribution Model Comparison Report: <code>MODEL_COMPARISON</code><br>
+-      Only <code>CONVERSION_PATH</code>,<code>CROSS_CAMPAIGN_REACHES</code>,<code>REACH</code> and <code>MODEL_COMPARISON</code> can be specified in ADD operation.
++      Only <code>REACH</code> can be specified in ADD operation.
+     </div>
+     <dl class=term>
+       <dt class="term__item">AD</dt>
+       <dd class="term__desc"><span lang="ja">以下のレポートを表します：<br>・アカウントレポート<br>・キャンペーンレポート<br>・広告グループレポート<br>・広告レポート<br>・リンク先URLレポート<br></span><span lang="en">Represents the type of report below:<br>・Account Report<br>・Campaign Report<br>・Ad Group Report<br>・Ad Report<br>・Destination URL Report<br></span></dd>
+-      <dt class="term__item">CONVERSION_PATH</dt>
+-      <dd class="term__desc"><span lang="ja">コンバージョン経路レポートです。※提供を終了する予定です。提供終了後は指定できません。</span><span lang="en">Conversion Path Report. * This report will be discontinued. It cannot be specified after discontinuation.</span></dd>
+-      <dt class="term__item">CROSS_CAMPAIGN_REACHES</dt>
+-      <dd class="term__desc"><span lang="ja">横断リーチレポートです。※提供を終了する予定です。提供終了後は指定できません。</span><span lang="en">Cross-campaign Reach Report. * This report will be discontinued. It cannot be specified after discontinuation.</span></dd>
+       <dt class="term__item">AUDIENCE_LIST_TARGET</dt>
+       <dd class="term__desc"><span lang="ja">オーディエンスリストターゲティングレポートです。</span><span lang="en">Audience List Targeting Report.</span></dd>
+       <dt class="term__item">PLACEMENT_TARGET</dt>
+@@ -52,8 +39,6 @@
+       <dd class="term__desc"><span lang="ja">リーチレポートです。</span><span lang="en">Reach Report.</span></dd>
+       <dt class="term__item">URL</dt>
+       <dd class="term__desc"><span lang="ja">配信先URLレポートです。</span><span lang="en">Ad Delivery URL Report.</span></dd>
+-      <dt class="term__item">MODEL_COMPARISON</dt>
+-      <dd class="term__desc"><span lang="ja">アトリビューションモデル比較レポートです。※提供を終了する予定です。提供終了後は指定できません。</span><span lang="en">Attribution Model Comparison Report. * This report will be discontinued. It cannot be specified after discontinuation.</span></dd>
+       <dt class="term__item">CONTENT_KEYWORD_LIST</dt>
+       <dd class="term__desc"><span lang="ja">コンテンツキーワードターゲティングレポートです。</span><span lang="en">Content Keyword Targeting Report.</span></dd>
+       <dt class="term__item">APP</dt>
+
+
+------
+diff -ru v20/Route.yaml v21/Route.yaml
+--- v20/Route.yaml	2026-12-09 13:32:31.483793437 +0900
++++ v21/Route.yaml	2026-12-09 13:32:31.519793322 +0900
+@@ -1,11 +1,11 @@
+ openapi: 3.0.2
+ info:
+   title: 'LINEヤフー広告 ディスプレイ広告 API リファレンス / LY Ads Display Ads API Reference'
+-  version: 'v20'
++  version: 'v21'
+   description: |
+     <div lang="ja">LINEヤフー広告 ディスプレイ広告 APIのWebサービスについて説明します。</div>
+     <div lang="en">Display Ads API Web Services supported in LY Ads API.</div>
+-    <div><a target="_blank" href="https://github.com/yahoojp-marketing/ads-display-api-documents/blob/master/design/v20/Route.yaml">OpenAPI Specification</a></div>
++    <div><a target="_blank" href="https://github.com/yahoojp-marketing/ads-display-api-documents/blob/master/design/v21/Route.yaml">OpenAPI Specification</a></div>
+     <div lang="ja"><a target="_blank" href="https://github.com/yahoojp-marketing/ads-display-api-documents/blob/master/bestpractice/ja">Best Practice</a></div>
+     <div lang="en"><a target="_blank" href="https://github.com/yahoojp-marketing/ads-display-api-documents/blob/master/bestpractice/en">Best Practice</a></div>
+ 
+@@ -23,7 +23,7 @@
+   - oAuth: [yahooads]
+ 
+ servers:
+-  - url: https://ads-display.yahooapis.jp/api/v20
++  - url: https://ads-display.yahooapis.jp/api/v21
+ 
+ tags:
+   - name: AbTestService
+@@ -171,20 +171,22 @@
+       <h2 lang="ja" class="reportFields__title">レポートフィールド</h2>
+       <h2 lang="en" class="reportFields__title">Report Fields</h2>
+       <ul>
+-      <li><div lang="ja"><a href="./reports/v20/jp/AD.csv" download>広告レポート(アカウントレポート、キャンペーンレポート、広告グループレポート、リンク先URLレポート)</a></div><div lang="en"><a href="./reports/v20/jp/AD.csv" download>Ad reports (Account report, Campaign report, Ad group report, Destination URL report)</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/URL.csv" download>配信先URLレポート</a></div><div lang="en"><a href="./reports/v20/jp/URL.csv" download>Ad Delivery URL report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/REACH.csv" download>リーチレポート</a></div><div lang="en"><a href="./reports/v20/jp/REACH.csv" download>Reach report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/AUDIENCE_LIST.csv" download>オーディエンスリストターゲティング</a></div><div lang="en"><a href="./reports/v20/jp/AUDIENCE_LIST.csv" download>Audience list targeting report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/PLACEMENT_LIST.csv" download>プレイスメントターゲティング</a></div><div lang="en"><a href="./reports/v20/jp/PLACEMENT_LIST.csv" download>Placement targeting report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/LABEL.csv" download>ラベルレポート</a></div><div lang="en"><a href="./reports/v20/jp/LABEL.csv" download>Label report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/CROSS_CAMPAIGN_REACHES.csv" download>横断リーチレポート</a></div><div lang="en"><a href="./reports/v20/jp/CROSS_CAMPAIGN_REACHES.csv" download>Cross-campaign Reach Report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/CONVERSION_PATH.csv" download>コンバージョン経路レポート</a></div><div lang="en"><a href="./reports/v20/jp/CONVERSION_PATH.csv" download>Conversion Path Report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/CONTENT_KEYWORD_LIST.csv" download>コンテンツキーワードターゲティング</a></div><div lang="en"><a href="./reports/v20/jp/CONTENT_KEYWORD_LIST.csv" download>Contents keyword targeting report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/MODEL_COMPARISON.csv" download>アトリビューションモデル比較レポート</a></div><div lang="en"><a href="./reports/v20/jp/MODEL_COMPARISON.csv" download>Attribution Model Comparison Report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/APP.csv" download>アプリレポート</a></div><div lang="en"><a href="./reports/v20/jp/APP.csv" download>App Report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/SHARED_BUDGET.csv" download>共有予算レポート</a></div><div lang="en"><a href="./reports/v20/jp/SHARED_BUDGET.csv" download>Campaign Budget Report</a></div></li>
+-      <li><div lang="ja"><a href="./reports/v20/jp/PORTFOLIO_BIDDING.csv" download>ポートフォリオ入札レポート</a></div><div lang="en"><a href="./reports/v20/jp/PORTFOLIO_BIDDING.csv" download>Portfolio Bidding Report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/AD.csv" download>広告レポート(アカウントレポート、キャンペーンレポート、広告グループレポート、リンク先URLレポート)</a></div><div lang="en"><a href="./reports/v21/jp/AD.csv" download>Ad reports (Account report, Campaign report, Ad group report, Destination URL report)</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/URL.csv" download>配信先URLレポート</a></div><div lang="en"><a href="./reports/v21/jp/URL.csv" download>Ad Delivery URL report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/REACH.csv" download>リーチレポート</a></div><div lang="en"><a href="./reports/v21/jp/REACH.csv" download>Reach report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/AUDIENCE_LIST.csv" download>オーディエンスリストターゲティング</a></div><div lang="en"><a href="./reports/v21/jp/AUDIENCE_LIST.csv" download>Audience list targeting report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/PLACEMENT_LIST.csv" download>プレイスメントターゲティング</a></div><div lang="en"><a href="./reports/v21/jp/PLACEMENT_LIST.csv" download>Placement targeting report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/LABEL.csv" download>ラベルレポート</a></div><div lang="en"><a href="./reports/v21/jp/LABEL.csv" download>Label report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/CONTENT_KEYWORD_LIST.csv" download>コンテンツキーワードターゲティング</a></div><div lang="en"><a href="./reports/v21/jp/CONTENT_KEYWORD_LIST.csv" download>Contents keyword targeting report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/APP.csv" download>アプリレポート</a></div><div lang="en"><a href="./reports/v21/jp/APP.csv" download>App Report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/SHARED_BUDGET.csv" download>共有予算レポート</a></div><div lang="en"><a href="./reports/v21/jp/SHARED_BUDGET.csv" download>Campaign Budget Report</a></div></li>
++      <li><div lang="ja"><a href="./reports/v21/jp/PORTFOLIO_BIDDING.csv" download>ポートフォリオ入札レポート</a></div><div lang="en"><a href="./reports/v21/jp/PORTFOLIO_BIDDING.csv" download>Portfolio Bidding Report</a></div></li>
+       </ul>
++  - name: ScenarioService
++    description: |
++      <label class="campaign"></label>
++      <div lang="ja">ScenarioServiceは、チャット誘導広告のシナリオの取得・追加・更新・削除を提供します。※現在利用できません。</div>
++      <div lang="en">ScenarioService provides get, add, set, and remove operations for chat ad scenarios. * Not Available.</div>
+   - name: MediaService
+     description: |
+       <label class="campaign"></label>
+@@ -250,16 +252,6 @@
+       <label class="account"></label>
+       <div lang="ja">BalanceServiceは、予算の取得機能を提供します。</div>
+       <div lang="en">Use this service to retrieve account balance.</div>
+-  - name: FeedFtpService
+-    description: |
+-      <label class="campaign"></label>
+-      <div lang="ja">FeedFtpServiceでは、FTP設定情報の取得、登録、更新を行います。</div>
+-      <div lang="en">FeedFtpService provides functions to to get, add or update FTP setting information.</div>
+-  - name: FeedFtpRequestService
+-    description: |
+-      <label class="campaign"></label>
+-      <div lang="ja">FeedFtpRequestServiceでは、登録されたFTP設定情報を即時実行を行います。</div>
+-      <div lang="en">FeedFtpRequestService execute registered FTP setting information immediately.</div>
+   - name: LabelService
+     description: |
+       <label class="campaign"></label>
+@@ -4880,6 +4872,246 @@
+               schema:
+                 type: string
+                 format: binary
++  /ScenarioService/get:
++    post:
++      parameters:
++        - in: header
++          name: x-z-base-account-id
++          schema:
++            type: integer
++            format: int64
++          required: true
++          description: |
++            <div lang="ja">アカウントIDを指定してください。</div>
++            <div lang="en">Specify Account ID.</div>
++      description: |
++        <div lang="ja">シナリオを取得します。※現在利用できません。</div>
++        <div lang="en">Retrieves scenarios. * Not Available.</div>
++      tags:
++        - ScenarioService
++      requestBody:
++        content:
++          application/json:
++            schema:
++              $ref: 'scenario/ScenarioServiceSelector.yaml#/ScenarioServiceSelector'
++      responses:
++        503:
++          $ref: '../Response503.yaml#/Response503'
++        500:
++          $ref: '../Response500.yaml#/Response500'
++        403:
++          $ref: '../Response403.yaml#/Response403'
++        401:
++          $ref: '../Response401.yaml#/Response401'
++        400:
++          $ref: '../Response400.yaml#/Response400'
++        200:
++          description: |
++            <p class="cellContent__head">Error codes</p>
++            <div class="cellContent__body">
++            <table class="apiTable">
++              <thead>
++                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
++              </thead>
++              <tbody>
++                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
++                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
++                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
++                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
++                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
++                <tr><td>L0001</td><td>Lower list size.</td><td><div lang="ja">配列の要素数が下限値を下回っています。</div><div lang="en">The number of elements in the array is below the lower limit.</div></td></tr>
++                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
++                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
++                <tr><td>RL001</td><td>Invalid relation.</td><td><div lang="ja">リクエストの関連性が矛盾しています。<br> たとえば、開始＞終了の日付指定を行なっているなど</div><div lang="en">The relation of the request is contradictory.<br> For example, you are specifying the date of start > end.</div></td></tr>
++                <tr><td>LT001</td><td>Over limit.</td><td><div lang="ja">登録できる上限値を超過しています。</div><div lang="en">The upper limit value that can be registered is exceeded.</div></td></tr>
++                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
++              </tbody>
++            </table>
++            </div>
++          content:
++            application/json:
++              schema:
++                $ref: 'scenario/ScenarioServiceGetResponse.yaml#/ScenarioServiceGetResponse'
++  /ScenarioService/add:
++    post:
++      parameters:
++        - in: header
++          name: x-z-base-account-id
++          schema:
++            type: integer
++            format: int64
++          required: true
++          description: |
++            <div lang="ja">アカウントIDを指定してください。</div>
++            <div lang="en">Specify Account ID.</div>
++      description: |
++        <div lang="ja">シナリオを追加します。※現在利用できません。</div>
++        <div lang="en">Adds scenarios. * Not Available.</div>
++      tags:
++        - ScenarioService
++      requestBody:
++        content:
++          application/json:
++            schema:
++              $ref: 'scenario/ScenarioServiceOperation.yaml#/ScenarioServiceOperation'
++      responses:
++        503:
++          $ref: '../Response503.yaml#/Response503'
++        500:
++          $ref: '../Response500.yaml#/Response500'
++        403:
++          $ref: '../Response403.yaml#/Response403'
++        401:
++          $ref: '../Response401.yaml#/Response401'
++        400:
++          $ref: '../Response400.yaml#/Response400'
++        200:
++          description: |
++            <p class="cellContent__head">Error codes</p>
++            <div class="cellContent__body">
++            <table class="apiTable">
++              <thead>
++                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
++              </thead>
++              <tbody>
++                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
++                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
++                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
++                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
++                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
++                <tr><td>L0001</td><td>Lower list size.</td><td><div lang="ja">配列の要素数が下限値を下回っています。</div><div lang="en">The number of elements in the array is below the lower limit.</div></td></tr>
++                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
++                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
++                <tr><td>RL001</td><td>Invalid relation.</td><td><div lang="ja">リクエストの関連性が矛盾しています。<br> たとえば、開始＞終了の日付指定を行なっているなど</div><div lang="en">The relation of the request is contradictory.<br> For example, you are specifying the date of start > end.</div></td></tr>
++                <tr><td>LT001</td><td>Over limit.</td><td><div lang="ja">登録できる上限値を超過しています。</div><div lang="en">The upper limit value that can be registered is exceeded.</div></td></tr>
++                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
++              </tbody>
++            </table>
++            </div>
++          content:
++            application/json:
++              schema:
++                $ref: 'scenario/ScenarioServiceMutateResponse.yaml#/ScenarioServiceMutateResponse'
++  /ScenarioService/set:
++    post:
++      parameters:
++        - in: header
++          name: x-z-base-account-id
++          schema:
++            type: integer
++            format: int64
++          required: true
++          description: |
++            <div lang="ja">アカウントIDを指定してください。</div>
++            <div lang="en">Specify Account ID.</div>
++      description: |
++        <div lang="ja">シナリオを更新します。※現在利用できません。</div>
++        <div lang="en">Updates scenarios. * Not Available.</div>
++      tags:
++        - ScenarioService
++      requestBody:
++        content:
++          application/json:
++            schema:
++              $ref: 'scenario/ScenarioServiceOperation.yaml#/ScenarioServiceOperation'
++      responses:
++        503:
++          $ref: '../Response503.yaml#/Response503'
++        500:
++          $ref: '../Response500.yaml#/Response500'
++        403:
++          $ref: '../Response403.yaml#/Response403'
++        401:
++          $ref: '../Response401.yaml#/Response401'
++        400:
++          $ref: '../Response400.yaml#/Response400'
++        200:
++          description: |
++            <p class="cellContent__head">Error codes</p>
++            <div class="cellContent__body">
++            <table class="apiTable">
++              <thead>
++                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
++              </thead>
++              <tbody>
++                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
++                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
++                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
++                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
++                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
++                <tr><td>L0001</td><td>Lower list size.</td><td><div lang="ja">配列の要素数が下限値を下回っています。</div><div lang="en">The number of elements in the array is below the lower limit.</div></td></tr>
++                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
++                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
++                <tr><td>RL001</td><td>Invalid relation.</td><td><div lang="ja">リクエストの関連性が矛盾しています。<br> たとえば、開始＞終了の日付指定を行なっているなど</div><div lang="en">The relation of the request is contradictory.<br> For example, you are specifying the date of start > end.</div></td></tr>
++                <tr><td>LT001</td><td>Over limit.</td><td><div lang="ja">登録できる上限値を超過しています。</div><div lang="en">The upper limit value that can be registered is exceeded.</div></td></tr>
++                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
++              </tbody>
++            </table>
++            </div>
++          content:
++            application/json:
++              schema:
++                $ref: 'scenario/ScenarioServiceMutateResponse.yaml#/ScenarioServiceMutateResponse'
++  /ScenarioService/remove:
++    post:
++      parameters:
++        - in: header
++          name: x-z-base-account-id
++          schema:
++            type: integer
++            format: int64
++          required: true
++          description: |
++            <div lang="ja">アカウントIDを指定してください。</div>
++            <div lang="en">Specify Account ID.</div>
++      description: |
++        <div lang="ja">シナリオを削除します。※現在利用できません。</div>
++        <div lang="en">Removes scenarios. * Not Available.</div>
++      tags:
++        - ScenarioService
++      requestBody:
++        content:
++          application/json:
++            schema:
++              $ref: 'scenario/ScenarioServiceOperation.yaml#/ScenarioServiceOperation'
++      responses:
++        503:
++          $ref: '../Response503.yaml#/Response503'
++        500:
++          $ref: '../Response500.yaml#/Response500'
++        403:
++          $ref: '../Response403.yaml#/Response403'
++        401:
++          $ref: '../Response401.yaml#/Response401'
++        400:
++          $ref: '../Response400.yaml#/Response400'
++        200:
++          description: |
++            <p class="cellContent__head">Error codes</p>
++            <div class="cellContent__body">
++            <table class="apiTable">
++              <thead>
++                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
++              </thead>
++              <tbody>
++                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
++                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
++                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
++                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
++                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
++                <tr><td>L0001</td><td>Lower list size.</td><td><div lang="ja">配列の要素数が下限値を下回っています。</div><div lang="en">The number of elements in the array is below the lower limit.</div></td></tr>
++                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
++                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
++                <tr><td>RL001</td><td>Invalid relation.</td><td><div lang="ja">リクエストの関連性が矛盾しています。<br> たとえば、開始＞終了の日付指定を行なっているなど</div><div lang="en">The relation of the request is contradictory.<br> For example, you are specifying the date of start > end.</div></td></tr>
++                <tr><td>LT001</td><td>Over limit.</td><td><div lang="ja">登録できる上限値を超過しています。</div><div lang="en">The upper limit value that can be registered is exceeded.</div></td></tr>
++                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
++              </tbody>
++            </table>
++            </div>
++          content:
++            application/json:
++              schema:
++                $ref: 'scenario/ScenarioServiceMutateResponse.yaml#/ScenarioServiceMutateResponse'
+   /MediaService/get:
+     post:
+       parameters:
+@@ -7551,229 +7783,6 @@
+             application/json:
+               schema:
+                 $ref: 'balance/BalanceServiceGetAvailableBalanceResponse.yaml#/BalanceServiceGetAvailableBalanceResponse'
+-  /FeedFtpService/get:
+-    post:
+-      parameters:
+-        - in: header
+-          name: x-z-base-account-id
+-          schema:
+-            type: integer
+-            format: int64
+-          required: true
+-          description: |
+-            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+-            <div lang="en">Specify an account ID that can be used as the base account.</div>
+-      description: |
+-        <div lang="ja">FTP設定情報を取得します。</div>
+-        <div lang="en">Returns FTP setting information.</div>
+-      tags:
+-        - FeedFtpService
+-      requestBody:
+-        content:
+-          application/json:
+-            schema:
+-              $ref: 'feedftp/FeedFtpServiceSelector.yaml#/FeedFtpServiceSelector'
+-      responses:
+-        503:
+-          $ref: '../Response503.yaml#/Response503'
+-        500:
+-          $ref: '../Response500.yaml#/Response500'
+-        403:
+-          $ref: '../Response403.yaml#/Response403'
+-        401:
+-          $ref: '../Response401.yaml#/Response401'
+-        400:
+-          $ref: '../Response400.yaml#/Response400'
+-        200:
+-          description: |
+-            <p class="cellContent__head">Error codes</p>
+-            <div class="cellContent__body">
+-            <table class="apiTable">
+-              <colgroup span="1" class="short"></colgroup>
+-              <colgroup span="2"></colgroup>
+-              <thead>
+-                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
+-              </thead>
+-              <tbody>
+-                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
+-                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
+-                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
+-                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
+-                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
+-                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
+-                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
+-                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
+-              </tbody>
+-            </table>
+-            </div>
+-          content:
+-            application/json:
+-              schema:
+-                $ref: 'feedftp/FeedFtpServiceGetResponse.yaml#/FeedFtpServiceGetResponse'
+-  /FeedFtpService/add:
+-    post:
+-      parameters:
+-        - in: header
+-          name: x-z-base-account-id
+-          schema:
+-            type: integer
+-            format: int64
+-          required: true
+-          description: |
+-            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+-            <div lang="en">Specify an account ID that can be used as the base account.</div>
+-      description: |
+-        <div lang="ja">FTP設定情報を新規登録します。</div>
+-        <div lang="en">Add the FTP setting information.</div>
+-      tags:
+-        - FeedFtpService
+-      requestBody:
+-        content:
+-          application/json:
+-            schema:
+-              $ref: 'feedftp/FeedFtpServiceOperation.yaml#/FeedFtpServiceOperation'
+-      responses:
+-        503:
+-          $ref: '../Response503.yaml#/Response503'
+-        500:
+-          $ref: '../Response500.yaml#/Response500'
+-        403:
+-          $ref: '../Response403.yaml#/Response403'
+-        401:
+-          $ref: '../Response401.yaml#/Response401'
+-        400:
+-          $ref: '../Response400.yaml#/Response400'
+-        200:
+-          description: |
+-            <p class="cellContent__head">Error codes</p>
+-            <div class="cellContent__body">
+-            <table class="apiTable">
+-              <colgroup span="1" class="short"></colgroup>
+-              <colgroup span="2"></colgroup>
+-              <thead>
+-                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
+-              </thead>
+-              <tbody>
+-                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
+-                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
+-                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
+-                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
+-                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
+-                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
+-                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
+-                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
+-              </tbody>
+-            </table>
+-            </div>
+-          content:
+-            application/json:
+-              schema:
+-                $ref: 'feedftp/FeedFtpServiceMutateResponse.yaml#/FeedFtpServiceMutateResponse'
+-  /FeedFtpService/set:
+-    post:
+-      parameters:
+-        - in: header
+-          name: x-z-base-account-id
+-          schema:
+-            type: integer
+-            format: int64
+-          required: true
+-          description: |
+-            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+-            <div lang="en">Specify an account ID that can be used as the base account.</div>
+-      description: |
+-        <div lang="ja">FTP設定情報を更新します。</div>
+-        <div lang="en">Update the FTP setting information.</div>
+-      tags:
+-        - FeedFtpService
+-      requestBody:
+-        content:
+-          application/json:
+-            schema:
+-              $ref: 'feedftp/FeedFtpServiceOperation.yaml#/FeedFtpServiceOperation'
+-      responses:
+-        503:
+-          $ref: '../Response503.yaml#/Response503'
+-        500:
+-          $ref: '../Response500.yaml#/Response500'
+-        403:
+-          $ref: '../Response403.yaml#/Response403'
+-        401:
+-          $ref: '../Response401.yaml#/Response401'
+-        400:
+-          $ref: '../Response400.yaml#/Response400'
+-        200:
+-          description: |
+-            <p class="cellContent__head">Error codes</p>
+-            <div class="cellContent__body">
+-            <table class="apiTable">
+-              <colgroup span="1" class="short"></colgroup>
+-              <colgroup span="2"></colgroup>
+-              <thead>
+-                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
+-              </thead>
+-              <tbody>
+-                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
+-                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
+-                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
+-                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
+-                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
+-                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
+-                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
+-                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
+-              </tbody>
+-            </table>
+-            </div>
+-          content:
+-            application/json:
+-              schema:
+-                $ref: 'feedftp/FeedFtpServiceMutateResponse.yaml#/FeedFtpServiceMutateResponse'
+-  /FeedFtpRequestService/add:
+-    post:
+-      parameters:
+-        - in: header
+-          name: x-z-base-account-id
+-          schema:
+-            type: integer
+-            format: int64
+-          required: true
+-          description: |
+-            <div lang="ja">ベースアカウントとして利用可能なアカウントIDを指定してください。</div>
+-            <div lang="en">Specify an account ID that can be used as the base account.</div>
+-      tags:
+-        - FeedFtpRequestService
+-      requestBody:
+-        content:
+-          application/json:
+-            schema:
+-              $ref: 'feedftprequest/FeedFtpRequestServiceOperation.yaml#/FeedFtpRequestServiceOperation'
+-      responses:
+-        200:
+-          description: |
+-            <p class="cellContent__head">Error codes</p>
+-            <div class="cellContent__body">
+-            <table class="apiTable">
+-              <colgroup span="1" class="short"></colgroup>
+-              <colgroup span="2"></colgroup>
+-              <thead>
+-                <tr><th>Code</th><th>Message</th><th>Description</th></tr>
+-              </thead>
+-              <tbody>
+-                <tr><td>0001</td><td>Invalid Request.</td><td><div lang="ja">さまざまな要因が考えられます。<br>主な要因は、パラメータの値が不正か、誤りがあるためにオペレーションが完了できません。</div><div lang="en">This error can result for a variety of reasons. <br>Typically because one of the parameter values in the request is wrong or invalid and the operation cannot be completed.</div></td></tr>
+-                <tr><td>R0001</td><td>Require.</td><td><div lang="ja">必須です。</div><div lang="en">It is missing required parameter.</div></td></tr>
+-                <tr><td>V0001</td><td>Invalid value.</td><td><div lang="ja">値が無効です。</div><div lang="en">The value is invalid.</div></td></tr>
+-                <tr><td>I0001</td><td>Deactivated Id.</td><td><div lang="ja">IDが無効です。</div><div lang="en">The ID is Deactivated.</div></td></tr>
+-                <tr><td>L0002</td><td>Over list size.</td><td><div lang="ja">配列の要素数が上限値を超過しています。</div><div lang="en">The number of elements in the array exceeds the upper limit.</div></td></tr>
+-                <tr><td>D0001</td><td>Duplicate.</td><td><div lang="ja">一意な値が重複しています。</div><div lang="en">The unique value is duplicated.</div></td></tr>
+-                <tr><td>120020</td><td>Can not set value.</td><td><div lang="ja">値を設定することができません。</div><div lang="en">Value cannot be set.</div></td></tr>
+-                <tr><td>F0001</td><td>Invalid format.</td><td><div lang="ja">値の形式が不正です。</div><div lang="en">The value format is invalid.</div></td></tr>
+-              </tbody>
+-            </table>
+-            </div>
+-          content:
+-            application/json:
+-              schema:
+-                $ref: 'feedftprequest/FeedFtpRequestServiceMutateResponse.yaml#/FeedFtpRequestServiceMutateResponse'
+   /LabelService/get:
+     post:
+       parameters:
+Only in v21: scenario
+Only in v21/trackingtag: TrackingTagServiceOwner.yaml
+
+
+------
+diff -ru v20/trackingtag/TrackingTag.yaml v21/trackingtag/TrackingTag.yaml
+--- v20/trackingtag/TrackingTag.yaml	2026-12-09 13:32:31.515793335 +0900
++++ v21/trackingtag/TrackingTag.yaml	2026-12-09 13:32:31.551793221 +0900
+@@ -14,6 +14,8 @@
+       description: |
+         <div lang="ja">計測タグ名です。</div>
+         <div lang="en">Tracking tag name.</div>
++    owner:
++      $ref: 'TrackingTagServiceOwner.yaml#/TrackingTagServiceOwner'
+     globalSnippet:
+       type: string
+       nullable: true
